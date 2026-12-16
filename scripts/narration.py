@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SIGNAL_VERSION = 'trim-pad-v1'
-QA_VERSION = 'fr-numbers-ffmpeg-v2'
+QA_VERSION = 'fr-numbers-camelcase-ffmpeg-v3'
 
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
@@ -45,6 +45,7 @@ def segments(text, mode='sentence'):
     return [s.strip() for s in re.split(r'(?<=[.!?])\s+', text.strip()) if s.strip()]
 
 def canonical(text):
+    text = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', text)
     text = unicodedata.normalize('NFKC', text).lower().replace('’', "'")
     from num2words import num2words
     # French thousands separators, then integer expansion on both sides.
