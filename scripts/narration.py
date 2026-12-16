@@ -11,6 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SIGNAL_VERSION = 'trim-pad-v1'
+QA_VERSION = 'fr-numbers-camelcase-ffmpeg-v3'
 
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
@@ -44,7 +45,12 @@ def segments(text, mode='sentence'):
     return [s.strip() for s in re.split(r'(?<=[.!?])\s+', text.strip()) if s.strip()]
 
 def canonical(text):
+    text = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', text)
     text = unicodedata.normalize('NFKC', text).lower().replace('’', "'")
+    from num2words import num2words
+    # French thousands separators, then integer expansion on both sides.
+    text = re.sub(r'\b\d{1,3}(?:[. \u00a0]\d{3})+\b', lambda m: re.sub(r'\D','',m.group()), text)
+    text = re.sub(r'\b\d+\b', lambda m: num2words(int(m.group()),lang='fr'), text)
     return ' '.join(re.findall(r'\w+', text))
 
 def distance(a, b):
@@ -150,8 +156,11 @@ def main():
                        'generation_seconds':elapsed,'rtf':elapsed/(len(audio)/sr),'attempt':attempt,
                        'params':params,'peak_mlx_bytes':mx.get_peak_memory()}
                 save(metadata, row)
-            if not row.get('qa') or row['qa'].get('asr_model') != args.qa_model:
-                transcript, _ = asr.transcribe(str(wav), language='fr', beam_size=5, word_timestamps=True, condition_on_previous_text=False)
+            if not row.get('qa') or row['qa'].get('asr_model') != args.qa_model or row['qa'].get('version') != QA_VERSION:
+                # Decode explicitly with FFmpeg: ASR ndarray input must be mono float32 at 16 kHz.
+                pcm = subprocess.run(['ffmpeg','-v','error','-i',str(wav),'-f','f32le','-ac','1','-ar','16000','pipe:1'],check=True,capture_output=True).stdout
+                asr_audio = np.frombuffer(pcm,dtype='<f4').copy()
+                transcript, _ = asr.transcribe(asr_audio, language='fr', beam_size=5, word_timestamps=True, condition_on_previous_text=False)
                 chunks = list(transcript)
                 recognized = ' '.join(s.text.strip() for s in chunks)
                 qa = scores(spoken, recognized)
@@ -167,7 +176,7 @@ def main():
                 if np.max(np.abs(audio)) >= .999: alerts.append('clipping')
                 words = canonical(recognized).split()
                 if any(words[i:i+3] == words[i+3:i+6] for i in range(len(words)-5)): alerts.append('repetition')
-                qa.update(transcript=recognized, asr_model=args.qa_model, alerts=alerts,
+                qa.update(version=QA_VERSION, transcript=recognized, asr_model=args.qa_model, alerts=alerts,
                     max_silence_seconds=longest*.1, human_review='pending',
                     words=[{'word':w.word,'start':w.start,'end':w.end} for s in chunks for w in (s.words or [])])
                 row['qa']=qa; save(metadata,row)
@@ -186,7 +195,7 @@ def main():
     run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(out/'concat.txt'),'-c:a','flac',str(out/'narration-original.flac')])
     # Measured two-pass loudness, never speed up the voice to fit a timeline.
     proc = subprocess.run(['ffmpeg','-hide_banner','-i',str(out/'narration-original.flac'),'-af','loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json','-f','null','-'],capture_output=True,text=True,check=True)
-    loud = json.loads(proc.stderr[proc.stderr.rfind('{'):]); save(out/'loudness.json',loud)
+    loud = json.JSONDecoder().raw_decode(proc.stderr[proc.stderr.rfind('{'):])[0]; save(out/'loudness.json',loud)
     filt = 'loudnorm=I=-16:TP=-1.5:LRA=11:linear=true:'+':'.join(f'{k}={loud[v]}' for k,v in [('measured_I','input_i'),('measured_TP','input_tp'),('measured_LRA','input_lra'),('measured_thresh','input_thresh'),('offset','target_offset')])
     run(['ffmpeg','-y','-v','error','-i',str(out/'narration-original.flac'),'-af',filt,'-ar','24000','-ac','1','-c:a','pcm_s16le',str(out/'narration.wav')])
     run(['ffmpeg','-y','-v','error','-i',str(out/'narration.wav'),'-c:a','flac',str(out/'narration.flac')])
