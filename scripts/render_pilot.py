@@ -90,6 +90,8 @@ def main():
             raise SystemExit('Narration absente ou incomplète ('+', '.join(missing)+'). Générer la narration avec uv run python scripts/narration.py generate ; pour une maquette muette, utiliser --silent.')
         rows=json.loads((OUT/'manifest.json').read_text())
         validate_manifest(rows,(ROOT/'editorial/pilote.txt').read_text())
+        from artifact_integrity import verify_receipt
+        verify_receipt(OUT,ROOT/'editorial/pilote.txt')
         probe=json.loads(subprocess.run(['ffprobe','-v','error','-show_format','-of','json',str(OUT/'narration.wav')],check=True,capture_output=True,text=True).stdout)
         if abs(float(probe['format']['duration'])-sum(r['duration'] for r in rows)) > .1:
             raise SystemExit('La durée de la piste ne correspond pas au manifeste : reconstruire la narration.')

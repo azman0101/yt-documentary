@@ -190,6 +190,8 @@ def main():
     filt = 'loudnorm=I=-16:TP=-1.5:LRA=11:linear=true:'+':'.join(f'{k}={loud[v]}' for k,v in [('measured_I','input_i'),('measured_TP','input_tp'),('measured_LRA','input_lra'),('measured_thresh','input_thresh'),('offset','target_offset')])
     run(['ffmpeg','-y','-v','error','-i',str(out/'narration-original.flac'),'-af',filt,'-ar','24000','-ac','1','-c:a','pcm_s16le',str(out/'narration.wav')])
     run(['ffmpeg','-y','-v','error','-i',str(out/'narration.wav'),'-c:a','flac',str(out/'narration.flac')])
+    from artifact_integrity import write_receipt
+    write_receipt(out,ROOT/'editorial/pilote.txt')
 
 if __name__ == '__main__':
     main()
