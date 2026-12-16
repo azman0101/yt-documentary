@@ -70,7 +70,7 @@ def main():
         rows=json.loads((OUT/'manifest.json').read_text())
     if any(r['qa']['alerts'] for r in rows): raise SystemExit('QA failures block render')
     if not args.silent and not (OUT/'narration.wav').exists(): raise SystemExit('Narration missing')
-    frames=OUT/'frames'; frames.mkdir(exist_ok=True)
+    frames=OUT/'frames'; frames.mkdir(parents=True, exist_ok=True)
     clips=[]; srt=[]; t=0
     for i,row in enumerate(rows):
         im=image_card(row,i,len(rows))
