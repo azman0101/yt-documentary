@@ -3,7 +3,11 @@ name = "yt-documentary"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "faster-whisper>=1.2.1",
     "mlx==0.32.5; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "mlx-audio>=0.6.12",
+    "pillow>=13.0.0",
+    "soundfile>=0.14.0",
 ]
 
 [tool.uv]

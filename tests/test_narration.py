@@ -1,0 +1,38 @@
+import sys
+import unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from narration import extract, normalize, segments, digest, scores
+
+class NarrationTests(unittest.TestCase):
+    def test_extract_excludes_instructions(self):
+        self.assertEqual(extract('# Titre\n## Pilote • texte\n\nBonjour.\n\n## Montage\nNe pas lire.'),'Bonjour.\n')
+        with self.assertRaises(ValueError): extract('Aucun pilote')
+        with self.assertRaises(ValueError): extract('## Pilote\n| Instruction |')
+    def test_boundaries_and_context(self):
+        rules=[{'term':'Scaler','replacement':'Scaleur','context':'GPU'}]
+        self.assertEqual(normalize('GPU Autoscaler Scaler',rules)[0],'GPU Autoscaler Scaleur')
+        self.assertEqual(normalize('Scaler',rules)[0],'Scaler')
+    def test_cache_is_local(self):
+        old=[digest({'text':x,'seed':42}) for x in segments('Bonjour. Au revoir.')]
+        new=[digest({'text':x,'seed':42}) for x in segments('Salut. Au revoir.')]
+        self.assertNotEqual(old[0],new[0]); self.assertEqual(old[1],new[1])
+    def test_qa_detects_omission(self):
+        self.assertEqual(scores('Un mot.','un mot')['wer'],0)
+        self.assertEqual(scores('un deux trois','un trois')['wer'],1/3)
+
+if __name__=='__main__': unittest.main()
+
+class IntegrationTests(unittest.TestCase):
+    def test_committed_script_is_exact(self):
+        root=Path(__file__).resolve().parents[1]
+        text=(root/'editorial/pilote.txt').read_text()
+        self.assertEqual(text,extract((root/'editorial/conducteur.md').read_text()))
+        self.assertNotIn('##',text)
+        self.assertNotIn('Montage',text)
+    def test_seed_and_revision_change_signal_key(self):
+        base={'text':'Bonjour','revision':'abc','seed':42}
+        self.assertNotEqual(digest(base),digest({**base,'seed':43}))
+        self.assertNotEqual(digest(base),digest({**base,'revision':'def'}))
+    def test_disabled_hypothesis_preserves_text(self):
+        self.assertEqual(normalize('INPACT',[{'term':'INPACT','replacement':'Impact','enabled':False}]),('INPACT',[]))

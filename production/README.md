@@ -1,0 +1,25 @@
+# Pipeline local
+
+Commandes depuis la racine du dépôt :
+
+```sh
+uv sync --locked
+uv run python scripts/diagnose.py
+uv run python scripts/check_metal.py
+uv run python -m unittest discover -s tests -v
+uv run python scripts/narration.py extract
+HF_HUB_DISABLE_XET=1 uv run python scripts/narration.py generate --limit 2
+HF_HUB_DISABLE_XET=1 uv run python scripts/narration.py generate
+uv run python scripts/render_pilot.py
+uv run python scripts/blind_listen.py exports/narration.wav
+```
+
+Les poids sont fixés par révision dans `config/narration.json`. Qwen CustomVoice accepte le français et fournit des voix de catalogue ; Ryan est une voix de catalogue anglophone utilisée ici en français, pas une voix française dédiée. [Carte Qwen](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice), [conversion MLX 8 bit](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit) : Apache-2.0. MLX Audio 0.6.12 : MIT, selon les métadonnées installées.
+
+Le cache FLAC par segment comprend texte normalisé, révision, voix, instruction, seed, température, plafond de tokens, versions moteur/MLX et traitement du signal. Aucun clonage ni empreinte de voix privée. Changer un titre du rapport n'invalide pas l'audio. Les originaux restent séparés des segments rognés et du montage normalisé. Les règles phonétiques proposées sont désactivées tant qu'elles n'ont pas été comparées à l'écoute.
+
+Le modèle vocal est chargé une fois par invocation. Whisper small s'exécute sur CPU. WER, CER, répétitions, silences, saturation et durées déclenchent au maximum une nouvelle tentative par défaut. Les alertes persistantes bloquent l'assemblage. Les coupures phonétiques peuvent échapper à ces contrôles ; écoute humaine nécessaire, en particulier aux fins de phrase. Le rapport `exports/listen.html` permet de comparer texte éditorial et texte TTS, d'écouter chaque segment et d'exporter des validations associées aux empreintes. `scripts/export_validated.py validations.json` refuse l'export validé si un segment reste non approuvé.
+
+Le montage est un pilote de travail, avec sous-titres par phrase calés sur les bornes des segments. Ce ne sont pas des sous-titres alignés mot à mot. Les durées suivent le son ; quatre secondes de générique sont ajoutées. Aucun étirement temporel de la voix. Le rapport aveugle embarque les pistes ; sa clé est conservée à part.
+
+Limites du socle : pas encore de découpage automatique en sous-titres de deux lignes, d'extraits de mots sensibles, de comparaison A/B phonétique, de batching/OOM ni d'ordonnancement CPU/GPU parallèle. La comparaison phrase/paragraphe est disponible via `--mode paragraph`, mais ne constitue pas un benchmark exécuté.
