@@ -1,7 +1,3 @@
-# /// script
-# requires-python = ">=3.12,<3.13"
-# dependencies = ["mlx; sys_platform == 'darwin' and platform_machine == 'arm64'"]
-# ///
 """Run with uv run scripts/check_metal.py on Apple Silicon."""
 import platform
 import sys
