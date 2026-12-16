@@ -6,6 +6,7 @@ dependencies = [
     "faster-whisper>=1.2.1",
     "mlx==0.32.5; sys_platform == 'darwin' and platform_machine == 'arm64'",
     "mlx-audio>=0.6.12",
+    "num2words>=0.5.14",
     "pillow>=13.0.0",
     "soundfile>=0.14.0",
 ]
