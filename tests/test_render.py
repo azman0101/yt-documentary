@@ -19,3 +19,13 @@ class FirstRunTests(unittest.TestCase):
             with patch.object(render_pilot,'OUT',out), patch.object(sys,'argv',['render_pilot.py']):
                 with self.assertRaisesRegex(SystemExit,'narration.wav'):
                     render_pilot.main()
+
+    def test_partial_narration_cannot_be_rendered_as_complete(self):
+        rows=[{'editorial':'Bonjour.','duration':1,'qa':{'alerts':[]}}]
+        with self.assertRaisesRegex(SystemExit,'partielle'):
+            render_pilot.validate_manifest(rows,'Bonjour. Au revoir.')
+        render_pilot.validate_manifest(rows,'Bonjour.')
+    def test_invalid_duration_and_qa_block_render(self):
+        for duration, alerts in [(float('nan'),[]),(0,[]),(1,['transcription'])]:
+            with self.assertRaises(SystemExit):
+                render_pilot.validate_manifest([{'editorial':'Bonjour.','duration':duration,'qa':{'alerts':alerts}}],'Bonjour.')

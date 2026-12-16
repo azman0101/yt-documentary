@@ -62,6 +62,21 @@ def image_card(row, i, total):
     d.rectangle((100,1050,100+int(1720*(i+1)/total),1056),fill=ORANGE)
     return im
 
+def validate_manifest(rows, editorial_text):
+    if not isinstance(rows,list) or not rows:
+        raise SystemExit('Manifeste vide ou invalide : générer la narration complète.')
+    try:
+        actual=' '.join(' '.join(r['editorial'].split()) for r in rows)
+        expected=' '.join(editorial_text.split())
+        if actual != expected:
+            raise SystemExit('Narration partielle ou texte modifié : générer le pilote complet avant montage.')
+        if any(not isinstance(r['duration'],(int,float)) or not 0 < r['duration'] < 600 for r in rows):
+            raise SystemExit('Durée de segment invalide.')
+        if any(r['qa']['alerts'] for r in rows):
+            raise SystemExit('Alertes QA persistantes : contrôler les segments avant montage.')
+    except (KeyError,TypeError) as exc:
+        raise SystemExit('Manifeste incomplet : régénérer le rapport de narration.') from exc
+
 def main():
     parser=argparse.ArgumentParser(); parser.add_argument('--silent',action='store_true'); args=parser.parse_args()
     if args.silent:
@@ -74,6 +89,10 @@ def main():
         if missing:
             raise SystemExit('Narration absente ou incomplète ('+', '.join(missing)+'). Générer la narration avec uv run python scripts/narration.py generate ; pour une maquette muette, utiliser --silent.')
         rows=json.loads((OUT/'manifest.json').read_text())
+        validate_manifest(rows,(ROOT/'editorial/pilote.txt').read_text())
+        probe=json.loads(subprocess.run(['ffprobe','-v','error','-show_format','-of','json',str(OUT/'narration.wav')],check=True,capture_output=True,text=True).stdout)
+        if abs(float(probe['format']['duration'])-sum(r['duration'] for r in rows)) > .1:
+            raise SystemExit('La durée de la piste ne correspond pas au manifeste : reconstruire la narration.')
     if any(r['qa']['alerts'] for r in rows): raise SystemExit('QA failures block render')
     if not args.silent and not (OUT/'narration.wav').exists(): raise SystemExit('Narration missing')
     frames=OUT/'frames'; frames.mkdir(parents=True, exist_ok=True)
