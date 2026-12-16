@@ -1,0 +1,32 @@
+name: Check Google TTS access
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check-tts.yml']
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: google-github-actions/auth@v3
+        id: auth
+        with:
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_lifetime: 300s
+          create_credentials_file: false
+      - name: Count French voices without synthesizing audio
+        env:
+          TOKEN: ${{ steps.auth.outputs.access_token }}
+          PROJECT: ${{ vars.GCP_PROJECT_ID }}
+        run: |
+          curl -fsS --max-time 30 -H "Authorization: Bearer $TOKEN" \
+            -H "x-goog-user-project: $PROJECT" \
+            'https://texttospeech.googleapis.com/v1/voices?languageCode=fr-FR' > voices.json
+          jq -e '.voices | length | select(. > 0)' voices.json
