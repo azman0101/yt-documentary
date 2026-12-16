@@ -20,4 +20,4 @@ Les sources consultables ne sont pas automatiquement libres de rediffusion. Le d
 
 ## Reprise de production
 
-Voir le [bilan de session](production/session-2026-12-16.md), les [commandes du pipeline](production/README.md) et le [protocole de comparaison](production/comparaisons.md). Le socle local est implémenté ; la synthèse reste bloquée par le téléchargement des poids. Une maquette muette peut être produite avec `uv run python scripts/render_pilot.py --silent`. Les rendus et journaux restent hors Git.
+Voir le [protocole de test de voix](production/ab-voix.md), le [bilan de session](production/session-2026-12-16.md), les [commandes du pipeline](production/README.md) et le [protocole de comparaison](production/comparaisons.md). Le socle local est implémenté ; la synthèse reste bloquée par le téléchargement des poids. Une maquette muette peut être produite avec `uv run python scripts/render_pilot.py --silent`. Les rendus et journaux restent hors Git.
