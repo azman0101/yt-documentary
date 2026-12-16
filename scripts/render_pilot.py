@@ -8,10 +8,13 @@ from PIL import Image, ImageDraw, ImageFont
 from narration import ROOT
 
 OUT=ROOT/'exports'
-FONT='/System/Library/Fonts/Supplemental/Arial.ttf'
-BOLD='/System/Library/Fonts/Supplemental/Arial Bold.ttf'
+FONT=next((str(p) for p in (Path('/System/Library/Fonts/Supplemental/Arial.ttf'), Path('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')) if p.is_file()), None)
+BOLD=next((str(p) for p in (Path('/System/Library/Fonts/Supplemental/Arial Bold.ttf'), Path('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')) if p.is_file()), None)
 BG='#101b2c'; WHITE='#f2f0e9'; ORANGE='#f1a64a'; MUTED='#9aabc0'
-def font(n,bold=False): return ImageFont.truetype(BOLD if bold else FONT,n)
+def font(n,bold=False):
+    path=BOLD if bold else FONT
+    if path is None: raise SystemExit('Police manquante : installer Arial sur macOS ou fonts-dejavu-core sur Linux.')
+    return ImageFont.truetype(path,n)
 def stamp(t):
     ms=round(t*1000); return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}'
 def image_card(row, i, total):
