@@ -20,3 +20,7 @@ Pour reproduire le rapprochement, enregistrer D hors du dépôt et exécuter `py
 ## Lectures à vérifier avant citation
 
 [INPACT en février](https://alleyesonwagner.org/2026/02/11/the-business-of-despair/) · [The Insider](https://theins.press/en/inv/289429) · [Amnesty International](https://www.amnesty.org/en/latest/news/2026/09/russia-recruitment-foreign-nationals-human-trafficking/). Contrôler les sources originales, la traduction et le lien éventuel avec Skala. Éviter de transposer une qualification juridique ou un témoignage d’une autre affaire.
+
+## Complément de reprise
+
+Le [rapport O est accessible directement](https://disrupting-deceptive-war-recruitment-russia.openai.chatgpt.site/). Une [réponse de Skala rapportée par Reuters](https://www.investing.com/news/stock-market-news/russian-firm-used-ai-to-lure-foreign-men-to-fight-in-ukraine-ai-companies-say-5088020) complète le dossier contradictoire. Voir [la note de périmètres et de contradiction](contradiction-et-perimetres.md) avant montage d'E06/E07/E09.
