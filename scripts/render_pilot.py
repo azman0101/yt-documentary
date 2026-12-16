@@ -67,6 +67,9 @@ def main():
         total=sum(len(t) for t in texts)
         rows=[{'editorial':t,'duration':86*len(t)/total,'qa':{'alerts':[]}} for t in texts]
     else:
+        missing=[name for name in ('manifest.json','narration.wav') if not (OUT/name).is_file()]
+        if missing:
+            raise SystemExit('Narration absente ou incomplète ('+', '.join(missing)+'). Générer la narration avec uv run python scripts/narration.py generate ; pour une maquette muette, utiliser --silent.')
         rows=json.loads((OUT/'manifest.json').read_text())
     if any(r['qa']['alerts'] for r in rows): raise SystemExit('QA failures block render')
     if not args.silent and not (OUT/'narration.wav').exists(): raise SystemExit('Narration missing')
