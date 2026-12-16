@@ -1,0 +1,19 @@
+{
+  "common": 152,
+  "common_handling": {
+    "detect-or-block": 93,
+    "platform-review": 59
+  },
+  "csv_only_handling": {
+    "hunt": 5
+  },
+  "csv_only_types": {
+    "domain": 1,
+    "ipv4": 4
+  },
+  "csv_rows": 157,
+  "csv_unique": 157,
+  "stix_indicators": 152,
+  "stix_only": 0,
+  "stix_unique": 152
+}
