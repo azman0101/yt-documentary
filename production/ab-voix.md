@@ -48,4 +48,4 @@ Exporter `ab-results.json`, puis `python ab_test.py score ab-results.json`. Le t
 
 ## État
 
-Le script, la page aveugle et le calcul des scores sont testés sur des signaux synthétiques (trois sinusoïdes de niveaux différents : normalisation à −16 LUFS à 0,6 dB près, détection d'une pause intérieure). Aucun moteur de synthèse n'a été appelé et aucune voix n'a été écoutée : cet environnement n'a ni le modèle MLX, ni accès à Google ou ElevenLabs.
+Le script, la page aveugle et le calcul des scores sont testés sur des signaux synthétiques (trois sinusoïdes de niveaux différents : normalisation à −16 LUFS à 0,7 dB près, détection d'une pause intérieure). Aucun moteur de synthèse n'a été appelé et aucune voix n'a été écoutée : cet environnement n'a ni le modèle MLX, ni accès à Google ou ElevenLabs.
