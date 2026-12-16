@@ -22,4 +22,4 @@ Le rapport évoque environ 70 recrues depuis 2025, selon les registres de l'opé
 - Chapitre sur l'efficacité : afficher période, unité et origine de chaque chiffre. La complexité technique ne démontre pas une efficacité élevée.
 - Droit de réponse : conserver les questions préparées ; préciser qu'une réponse antérieure existe, sans prétendre avoir sollicité l'entreprise.
 
-Le texte commun du pilote reste inchangé pour préserver la comparaison des voix. Avant diffusion du film, la contradiction doit figurer dans le montage concerné. Aucun contact supplémentaire effectué, aucun média Reuters reproduit.
+Le texte commun du pilote a été réécrit le 16 décembre 2026 et mentionne désormais le démenti de Skala rapporté par Reuters, ainsi que le rôle de Claude chez les organisateurs. Les essais de voix antérieurs ne sont plus comparables à ce texte. Avant diffusion du film, la contradiction doit figurer dans chaque montage concerné. Aucun contact supplémentaire effectué, aucun média Reuters reproduit.

@@ -6,19 +6,19 @@ Format français 16:9. Cible de 38 minutes. [Références E01 à E12](../researc
 
 Sur cet écran, il y a treize mille cinq cent sept dollars. Juste à côté, un cadenas.
 
-La capture vient d’une application de voyage appelée OneClickVisa. On y trouve des billets, des hôtels, des transferts. Pour débloquer la somme, explique l’application, il faut d’abord arriver en Russie.
+C'est la capture d'une application de voyage, OneClickVisa. Pour débloquer la somme, il faut d'abord arriver en Russie.
 
-Mais où est cet argent ? Et qui pourra le retirer ?
+Mais où est cet argent ? Les enquêteurs n'ont pas pu établir qui l'avait déposé. Ni s'il existait ailleurs que sur l'écran.
 
-En décembre deux mille vingt-six, les journalistes d’INPACT racontent comment ils ont ouvert un compte sur un téléphone virtuel. Ils ont vu défiler une douzaine d’accords. Parmi eux, des documents bancaires qu’ils disent n’avoir pas pu lire.
+Ce qu'ils ont retrouvé, ce sont les coulisses. Trois cent quatre-vingt-dix dollars de publicité en une seule journée. Un robot qui se fait passer pour un recruteur. Mille cent cinquante-trois contacts. Seize passeports.
 
-Pour comprendre ce que le candidat était invité à signer, il faut ouvrir un autre dossier. Celui qu’a publié Anthropic, l’entreprise qui développe l’intelligence artificielle Claude. D’après ses enquêteurs, l’un des documents donnait à l’organisation une procuration sur un compte qui devait être ouvert en Russie, au nom du voyageur.
+Certaines annonces promettaient quinze mille dollars à l'arrivée, et un poste loin des combats. Mais d'après les modèles financiers examinés par Anthropic, cette prime n'a jamais été prévue pour être versée en entier. Et les documents évoquent un engagement dans l'armée russe.
 
-Et le travail qui l’attendait à l’arrivée ?
+Autre détail. Pour gérer tout cela, les organisateurs utilisaient Claude, l'assistant d'Anthropic. Nous le disons parce que cela fait de cette entreprise à la fois notre source principale, et une partie concernée.
 
-Certaines annonces proposaient de conduire un véhicule ou de travailler comme technicien, loin des combats. Les documents examinés par Anthropic indiquent que les organisateurs prévoyaient un engagement au combat dans l’armée russe.
+L'entreprise désignée, Skala, nie, auprès de Reuters, toute participation au recrutement.
 
-Revenons au cadenas. Avant de monter dans l’avion, comment vérifier la promesse ?
+Alors, avant de monter dans l'avion, que pouvait vérifier un candidat ?
 
 ## Montage
 
