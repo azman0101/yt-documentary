@@ -1,0 +1,7 @@
+{
+  "rules": [
+    {"term":"OneClickVisa","replacement":"One Click Visa","enabled":false,"note":"Hypothèse à comparer à l'écoute"},
+    {"term":"INPACT","replacement":"Impact","enabled":false,"note":"Hypothèse à valider"},
+    {"term":"Anthropic","replacement":"Anthropic","enabled":false,"note":"Vérifier la prononciation"}
+  ]
+}

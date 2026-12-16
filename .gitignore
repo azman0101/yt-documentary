@@ -14,3 +14,5 @@ exports/
 *.wav
 *.mp4
 .DS_Store
+*.flac
+*.aiff

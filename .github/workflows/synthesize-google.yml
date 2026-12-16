@@ -1,0 +1,50 @@
+name: Compare Google narration (manual budget)
+on:
+  workflow_dispatch:
+    inputs:
+      max_cost_usd:
+        description: Authorized maximum USD for synthesis (excluding ancillary services)
+        required: true
+        default: '0'
+        type: string
+      quota_verified:
+        description: Current quota and billing verified by operator
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  synthesize:
+    if: github.ref == 'refs/heads/main' && inputs.quota_verified
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/google_tts.py
+      - uses: google-github-actions/auth@v3
+        id: auth
+        with:
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_lifetime: 300s
+          create_credentials_file: false
+      - name: Synthesize one bounded request
+        env:
+          TOKEN: ${{ steps.auth.outputs.access_token }}
+          PROJECT: ${{ vars.GCP_PROJECT_ID }}
+          MAX_COST_USD: ${{ inputs.max_cost_usd }}
+          QUOTA_VERIFIED: ${{ inputs.quota_verified }}
+        run: python scripts/google_tts.py --execute
+      - uses: actions/upload-artifact@v4
+        with:
+          name: google-narration
+          path: exports/google/
+          retention-days: 7
+      - name: Record estimated cost
+        run: cat exports/google/metrics.json >> "$GITHUB_STEP_SUMMARY"
