@@ -4,7 +4,7 @@ Même texte : `editorial/pilote.txt`, empreinte jointe. Conserver les originaux 
 
 ## Google
 
-`scripts/google_tts.py` fournit le nombre de caractères et l'estimation sans accès réseau par défaut. L'action manuelle `synthesize-google.yml` réutilise OIDC ; aucune clé JSON. Par défaut, budget nul et quota non vérifié : aucune synthèse. Le tarif Neural2 consulté le 16 décembre 2026 est de 16 USD par million de caractères hors franchise : [tarification officielle](https://cloud.google.com/text-to-speech/pricing). Le quota disponible et la facturation effective ne sont pas établis. Ne pas assimiler une franchise annoncée à un crédit restant. L'action n'a pas été déclenchée.
+`scripts/google_tts.py` fournit le nombre de caractères et l'estimation sans accès réseau par défaut. L'action manuelle `synthesize-google.yml` réutilise OIDC ; aucune clé JSON. Par défaut, budget nul et quota non vérifié : aucune synthèse. Au 17 décembre 2026, la page officielle indique 0 à 1 million de caractères Neural2 gratuits par mois, puis 16 USD par million; l'usage de Text-to-Speech exige tout de même que la facturation soit activée. [Tarification officielle](https://cloud.google.com/text-to-speech/pricing). L'estimation locale du texte de test pilote est 1 205 caractères, soit 0,01928 USD hors franchise. Le texte complet du documentaire représente environ 31 080 caractères, soit 0,49728 USD hors franchise; cette estimation n'est pas une facture et le nombre facturable dépend du texte réellement envoyé par requête. Le quota restant du projet et la facturation effective ne sont pas établis. Ne pas assimiler la franchise affichée à un crédit restant. L'action n'a pas été déclenchée et aucun appel API n'a été exécuté.
 
 ## Colab
 
