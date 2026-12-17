@@ -1,0 +1,197 @@
+"""Render a motion-interpolated 3D studio master from Blender camera samples.
+
+Run inside Blender: blender --background --python this_file.py -- --export-dir ...
+The camera and foreground props move in 3D. A 2 fps Blender proxy is then
+motion-interpolated to the 25 fps delivery rate, with scene-change detection.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import bpy
+from mathutils import Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from render_documentary_3d import chapter_props, render_card, setup
+from visual_cues import visual_kind
+
+FPS = 25
+TITLE_SECONDS = 5.0
+CREDITS_SECONDS = 8.0
+
+
+def run(command: list[str]) -> subprocess.CompletedProcess:
+    return subprocess.run(command, check=True, capture_output=True, text=True)
+
+
+def camera_move(camera, pivot, elapsed: float) -> None:
+    """Continuous low-amplitude camera rail and prop parallax path."""
+    camera.location = Vector((
+        .82 * math.sin(elapsed / 22.0),
+        -14.2 + .18 * math.sin(elapsed / 31.0),
+        1.05 + .30 * math.sin(elapsed / 24.0),
+    ))
+    look_at = Vector((.26 * math.sin(elapsed / 22.0), 0,
+                      -.1 + .08 * math.sin(elapsed / 24.0)))
+    camera.rotation_euler = (look_at - camera.location).to_track_quat('-Z', 'Y').to_euler()
+    if pivot:
+        pivot.location.x = 4.7 + .1 * math.sin(elapsed / 17.0)
+        pivot.rotation_euler.z = .065 * math.sin(elapsed / 14.0)
+
+
+def attach_prop_pivot(objects):
+    if not objects:
+        return None
+    pivot = bpy.data.objects.new('Slowly moving 3D evidence prop pivot', None)
+    bpy.context.scene.collection.objects.link(pivot)
+    pivot.location = (4.7, -.2, -.1)
+    for obj in objects:
+        matrix = obj.matrix_world.copy()
+        obj.parent = pivot
+        obj.matrix_parent_inverse = pivot.matrix_world.inverted()
+        obj.matrix_world = matrix
+    return pivot
+
+
+def build_motion_scene(export: Path, entry: dict, index: int, resolution_percentage: int):
+    chapter = int(entry['chapter_number'])
+    kind = visual_kind(chapter, entry.get('visual_cue', ''))
+    scene, camera, image, tex, mats = setup(export, 1)
+    image_path = export / 'visuals' / f'scene-{index:03}.png'
+    if index != 1:
+        tex.image = bpy.data.images.load(str(image_path), check_existing=False)
+    before = set(bpy.data.objects)
+    chapter_props(chapter, kind, mats)
+    props = [obj for obj in bpy.data.objects if obj not in before]
+    pivot = attach_prop_pivot(props)
+    scene.render.resolution_percentage = resolution_percentage
+    scene.render.image_settings.file_format = 'JPEG'
+    scene.render.image_settings.quality = 92
+    return scene, camera, pivot
+
+
+def make_sample(scene, camera, pivot, elapsed: float, output: Path) -> None:
+    camera_move(camera, pivot, elapsed)
+    scene.render.filepath = str(output)
+    bpy.ops.render.render(write_still=True)
+    result = bpy.data.images.get('Render Result')
+    if result:
+        result.buffers_free()
+
+
+def main() -> None:
+    tail = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--export-dir', type=Path, required=True)
+    parser.add_argument('--sample-fps', type=int, default=2)
+    parser.add_argument('--resolution', type=int, default=100)
+    parser.add_argument('--first', type=int, default=1)
+    parser.add_argument('--last', type=int)
+    parser.add_argument('--keep-samples', action='store_true')
+    parser.add_argument('--preview', action='store_true')
+    args = parser.parse_args(tail)
+    if args.sample_fps < 1 or args.sample_fps > FPS:
+        raise SystemExit('sample-fps doit être compris entre 1 et 25.')
+    export = args.export_dir.resolve()
+    rows = json.loads((export / 'manifest.json').read_text())
+    storyboard = json.loads((export / 'scenes.json').read_text())
+    metrics = json.loads((export / 'metrics.json').read_text())
+    entries = storyboard['entries']
+    if len(rows) != len(entries) or not entries:
+        raise SystemExit('Le manifeste et le storyboard doivent couvrir les mêmes scènes.')
+    durations = [float(row['duration']) for row in rows]
+    if any(abs(float(entry['duration']) - duration) > .01
+           for entry, duration in zip(entries, durations)):
+        raise SystemExit('Les durées du storyboard et du manifeste diffèrent.')
+
+    out = export / 'motion-samples'
+    out.mkdir(parents=True, exist_ok=True)
+    sequence: list[tuple[Path, float]] = []
+    if args.first == 1:
+        studio = export / 'visuals-3d'
+        studio.mkdir(parents=True, exist_ok=True)
+        render_card(export, export / 'visuel-titre.png', studio / 'title.png', 0, 0, 'phone')
+        title_jpeg = studio / 'motion-title.jpg'
+        run(['ffmpeg', '-y', '-v', 'error', '-i', str(studio / 'title.png'), '-vf',
+             f'scale={1920 * args.resolution // 100}:{1080 * args.resolution // 100}',
+             '-q:v', '2', '-frames:v', '1', str(title_jpeg)])
+        sequence.append((title_jpeg, TITLE_SECONDS))
+
+    scene_start = 0.0
+    rendered_frames = 0
+    last_scene = min(len(entries), args.last or len(entries))
+    for index in range(args.first, last_scene + 1):
+        duration = durations[index - 1]
+        sample_count = max(1, math.ceil(duration * args.sample_fps - 1e-9))
+        frame_dir = out / f'scene-{index:03}'
+        frame_dir.mkdir(parents=True, exist_ok=True)
+        entry = entries[index - 1]
+        bpy.data.orphans_purge(do_recursive=True)
+        motion_scene, camera, pivot = build_motion_scene(export, entry, index, args.resolution)
+        for sample in range(sample_count):
+            local = min(sample / args.sample_fps, max(0.0, duration - .001))
+            elapsed = TITLE_SECONDS + scene_start + local
+            frame = frame_dir / f'frame-{sample + 1:04}.jpg'
+            make_sample(motion_scene, camera, pivot, elapsed, frame)
+            interval = min(1.0 / args.sample_fps, duration - local)
+            sequence.append((frame, interval))
+            rendered_frames += 1
+        scene_start += duration
+        if args.preview:
+            break
+
+    if args.preview or args.last is not None or args.first != 1:
+        print(json.dumps({'scenes': [args.first, last_scene], 'sample_frames': rendered_frames,
+                          'sample_fps': args.sample_fps, 'duration_seconds': scene_start}, indent=2))
+        return
+
+    credits_png = export / 'visuals-3d' / 'credits.png'
+    render_card(export, export / 'visuel-generique.png', credits_png, 11, 1, 'sources')
+    credits_jpeg = export / 'visuals-3d' / 'motion-credits.jpg'
+    run(['ffmpeg', '-y', '-v', 'error', '-i', str(credits_png), '-vf',
+         f'scale={1920 * args.resolution // 100}:{1080 * args.resolution // 100}',
+         '-q:v', '2', '-frames:v', '1', str(credits_jpeg)])
+    sequence.append((credits_jpeg, CREDITS_SECONDS))
+    concat = export / 'documentaire-motion-frames.txt'
+    concat.write_text(''.join(f"file '{path}'\nduration {duration:.9f}\n" for path, duration in sequence)
+                      + f"file '{sequence[-1][0]}'\n", encoding='utf-8')
+    narration_duration = float(metrics['audio_seconds'])
+    target = TITLE_SECONDS + narration_duration + CREDITS_SECONDS
+    proxy = export / 'documentaire-motion-proxy.mp4'
+    output = export / 'documentaire-motion.mp4'
+    frame_count = round(target * FPS)
+    run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', str(concat),
+         '-fps_mode', 'vfr', '-c:v', 'libx264', '-preset', 'fast', '-crf', '19',
+         '-pix_fmt', 'yuv420p', '-an', str(proxy)])
+    run(['ffmpeg', '-y', '-v', 'error', '-i', str(proxy), '-vf',
+         f'tpad=stop_mode=clone:stop_duration=2,minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bilat:scd=fdiff:scd_threshold=7',
+         '-fps_mode', 'cfr', '-r', str(FPS), '-frames:v', str(frame_count),
+         '-c:v', 'libx264', '-preset', 'fast', '-crf', '20', '-pix_fmt', 'yuv420p', '-an', str(output)])
+    receipt = {
+        'file': output.name,
+        'proxy_file': proxy.name,
+        'sample_frames': rendered_frames,
+        'sample_fps': args.sample_fps,
+        'delivery_fps': FPS,
+        'motion': 'Blender camera rail and foreground prop pivot; 3D parallax',
+        'interpolation': 'FFmpeg minterpolate, motion compensated, scene-change detection enabled',
+        'resolution': [1920 * args.resolution // 100, 1080 * args.resolution // 100],
+        'duration_seconds': target,
+        'frame_count': frame_count,
+        'human_visual_review': 'pending',
+    }
+    (export / 'documentaire-motion-report.json').write_text(
+        json.dumps(receipt, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    if not args.keep_samples:
+        shutil.rmtree(out)
+    print(json.dumps(receipt, ensure_ascii=False, indent=2))
+
+
+if __name__ == '__main__':
+    main()
