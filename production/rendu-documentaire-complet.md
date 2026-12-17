@@ -1,4 +1,3 @@
-/Users/jboulanger/.rvm/scripts/rvm:29: operation not permitted: ps
 # Rendu audiovisuel complet
 
 Le storyboard complet est converti en un master vidéo local à partir des 101 segments narrés, du manifeste Whisper et des scènes éditoriales de chapitre. Le rendu crée des panneaux d'enquête originaux, un titre de cinq secondes, un générique de huit secondes, 570 sous-titres français et une piste de narration AAC. Les masters WAV et FLAC sans perte restent disponibles à côté de la vidéo.
