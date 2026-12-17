@@ -19,3 +19,15 @@ Les sorties sont dans `exports/documentaire-complet/` : `documentaire-complet.mp
 Le rendu vérifie le reçu d'intégrité de la narration, les 101 fichiers audio, la complétude du manifeste, la cohérence du conducteur, les dimensions 1920 × 1080, 25 i/s, les pistes H.264/AAC/mov_text, la durée, la sonie intégrée et le true peak AAC. La dernière mesure s'effectue après compression : la cible est −16 LUFS ±1 et au plus −1,5 dBTP.
 
 Le rapport maintient l'écoute humaine, l'appréciation visuelle et la revue éditoriale en attente. Le rendu et les vérifications automatiques ne remplacent pas ces validations perceptuelles. Ce master de travail n'est pas publié.
+
+
+### Rendu animé avec caméra 3D continue
+
+Après le rendu des cartes 3D, `scripts/render_documentary_animation.py` génère un travelling continu depuis Blender. À 2 images d'échantillonnage par seconde, la caméra et le pivot des objets de premier plan suivent des courbes lentes en 3D; FFmpeg applique ensuite `minterpolate` avec compensation de mouvement et détection de changement de scène pour livrer 25 i/s. Les durées de chaque plan restent celles du manifeste et le nombre final d'images est quantifié à 25 i/s.
+
+```sh
+"/Applications/Blender.app/Contents/MacOS/Blender" --background --python scripts/render_documentary_animation.py -- --export-dir exports/documentaire-complet
+uv run python scripts/render_documentary.py --3d-animation
+```
+
+Le renderer conserve un proxy 2 i/s et un rapport d'animation. L'interpolation optique peut déformer brièvement les détails fins; vérifier les textes aux transitions et les coupes, puis garder la revue visuelle humaine à `pending` jusqu'au visionnage réel. La variante `--3d-studio` reste disponible en secours.

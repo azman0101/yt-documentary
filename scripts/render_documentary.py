@@ -519,8 +519,11 @@ def write_srt(rows: list[dict], offset: float, path: Path) -> int:
     return index - 1
 
 
-def render(export: Path, fps: int, keep_frames: bool = True, use_3d_studio: bool = False) -> dict:
+def render(export: Path, fps: int, keep_frames: bool = True, use_3d_studio: bool = False,
+           use_3d_animation: bool = False) -> dict:
     rows, scenes, metrics = validate(export)
+    if use_3d_animation:
+        use_3d_studio = True
     ffmpeg = 'ffmpeg'
     ffprobe = 'ffprobe'
     frame_dir = export / 'visuals'
@@ -562,6 +565,18 @@ def render(export: Path, fps: int, keep_frames: bool = True, use_3d_studio: bool
     subtitle_count = write_srt(rows, 5.0, srt_path)
     target_duration = 5.0 + float(metrics['audio_seconds']) + 8.0
     sound_report = create_sound_design(export)
+    motion_video = export / 'documentaire-motion.mp4'
+    if use_3d_animation:
+        if not motion_video.is_file():
+            raise SystemExit('Le rendu de caméra 3D continue est requis : exécuter render_documentary_animation.py dans Blender.')
+        motion_probe = json.loads(run([ffprobe, '-v', 'error', '-show_format', '-show_streams',
+                                       '-of', 'json', str(motion_video)],
+                                      capture_output=True, text=True).stdout)
+        motion_stream = next((s for s in motion_probe['streams'] if s['codec_type'] == 'video'), None)
+        if not motion_stream or (motion_stream['width'], motion_stream['height'], motion_stream['r_frame_rate']) != (W, H, f'{fps}/1'):
+            raise SystemExit('Le plan animé doit être en 1920 × 1080 et 25 i/s.')
+        if abs(float(motion_probe['format']['duration']) - target_duration) > .04:
+            raise SystemExit('La durée du rendu animé doit correspondre au master narré.')
     command = [ffmpeg, '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', str(concat_path),
          '-r', str(fps), '-fps_mode', 'cfr']
     if use_3d_studio:
@@ -574,8 +589,9 @@ def render(export: Path, fps: int, keep_frames: bool = True, use_3d_studio: bool
                     'd=1:s=1920x1080:fps=25']
     command += ['-c:v', 'libx264', '-preset', 'fast', '-crf', '22',
          '-pix_fmt', 'yuv420p', '-an', '-t', f'{target_duration:.6f}', str(export / 'documentaire-images.mp4')]
-    run(command)
-    images_video = export / 'documentaire-images.mp4'
+    if not use_3d_animation:
+        run(command)
+    images_video = motion_video if use_3d_animation else export / 'documentaire-images.mp4'
     narration = export / 'narration.flac'
     sound_stem = export / sound_report['file']
     run([ffmpeg, '-y', '-v', 'error', '-i', str(images_video), '-i', str(narration), '-i', str(srt_path),
@@ -620,7 +636,9 @@ def render(export: Path, fps: int, keep_frames: bool = True, use_3d_studio: bool
         'true_peak_dbtp': peak_dbtp,
         'narration_seconds': float(metrics['audio_seconds']),
         'visual_scene_frames': len(rows),
-        'visual_mode': 'Blender EEVEE dark 3D studio' if use_3d_studio else 'Original editorial graphics',
+        'visual_mode': ('Blender EEVEE 3D camera rail with motion-interpolated parallax'
+                        if use_3d_animation else
+                        'Blender EEVEE dark 3D studio' if use_3d_studio else 'Original editorial graphics'),
         'max_scene_cut_sync_error_seconds': max(cut_errors, default=0.0),
         'human_audio_review': 'pending',
         'human_visual_review': 'pending',
@@ -657,10 +675,13 @@ def main() -> None:
     parser.add_argument('--discard-frames', action='store_true')
     parser.add_argument('--3d-studio', dest='use_3d_studio', action='store_true',
                         help='Use frames rendered by render_documentary_3d.py.')
+    parser.add_argument('--3d-animation', dest='use_3d_animation', action='store_true',
+                        help='Use the continuous Blender camera-motion master from render_documentary_animation.py.')
     args = parser.parse_args()
     if args.fps != FPS:
         raise SystemExit('Le master documentaire doit être rendu à 25 images par seconde.')
-    report = render(args.export_dir, args.fps, not args.discard_frames, args.use_3d_studio)
+    report = render(args.export_dir, args.fps, not args.discard_frames,
+                    args.use_3d_studio, args.use_3d_animation)
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 
