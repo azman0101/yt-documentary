@@ -1,6 +1,6 @@
 """A/B/C voice test: one French excerpt, N engines, equal loudness, blind page, unblinded scoring.
 
-  ab_test.py text                         write editorial/ab-extrait.txt (paragraphs 2, 3 and 5 of the pilot)
+  ab_test.py text                         write editorial/ab-extrait.txt (paragraphs 1 and 3 of the revised pilot)
   ab_test.py synth qwen|google|elevenlabs produce exports/ab/raw/<engine>__<voice>.<ext>
   ab_test.py prepare                      normalise raw files, build exports/ab/blind.html + key (kept apart)
   ab_test.py score results.json           join exported ratings with the key
@@ -21,7 +21,7 @@ from pathlib import Path
 from narration import ROOT, run, save
 
 AB = ROOT/'exports/ab'; RAW = AB/'raw'
-PARAGRAPHS = (1, 2, 4)  # 0-based: OneClickVisa/Russie, la question, Anthropic/prime
+PARAGRAPHS = (0, 2)  # 0-based: OneClickVisa/appât, Anthropic/prime/affectation
 CRITERIA = {'naturel': 'Naturel de la voix', 'prosodie': 'Prosodie et rythme', 'accent': 'Absence d’accent étranger',
             'termes': 'Prononciation des termes (OneClickVisa, Anthropic, chiffres)', 'documentaire': 'Ton de documentaire'}
 

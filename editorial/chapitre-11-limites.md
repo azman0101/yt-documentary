@@ -16,11 +16,11 @@ Les plateformes décrivent des mesures sur leurs propres services : comptes bann
 
 La coopération entre plateformes est nécessaire pour voir une chaîne qui traverse réseaux sociaux, messageries, hébergement, paiements et outils d'IA. Elle crée aussi une dépendance documentaire : une entreprise peut transmettre à une autre une piste ou des indicateurs, et plusieurs rapports peuvent ensuite reprendre les mêmes éléments. Nous devons donc afficher qui a observé quoi, qui a partagé quoi et ce qui n'a pas été vérifié séparément.
 
-Skala nie, auprès de Reuters, toute participation au recrutement. Les enquêtes d'Anthropic, d'OpenAI et d'INPACT décrivent des indices et des documents de nature différente. Certaines se recoupent, certaines dépendent d'un signalement ou d'un partage. Le démenti, les limites et les questions sans réponse appartiennent tous au dossier.
+Skala nie, dans une réponse publiée par Reuters, toute participation au recrutement. Cette contestation doit être entendue, avec son attribution. Elle ne clôt pas le dossier : Anthropic décrit des annonces rémunérées, un suivi de candidats et des documents qui prévoyaient leur incorporation militaire; OpenAI décrit une enquête en partie déclenchée par le signalement d'Anthropic; INPACT rapporte ses propres observations de l'application, tout en ayant reçu des éléments d'Anthropic. Nous montrons ces éléments, leur provenance et ce que Skala conteste.
 
 Ce que nous pouvons établir ici est plus restreint : des offres et des outils ont été décrits par plusieurs enquêteurs ; des promesses apparaissaient dans les annonces et l'application ; des documents examinés par Anthropic présentaient d'autres montants et un engagement militaire. Les paiements effectifs, le parcours de chaque personne et la responsabilité juridique de chacun ne sont pas établis par notre travail.
 
-À la fin, le cadenas reste sur l'écran. Il est la représentation d'une promesse, pas la preuve d'un dépôt. La question qui demeure n'est pas un effet de suspense : c'est la frontière entre ce que les pièces montrent et ce qu'elles ne permettent pas encore de savoir.
+À la fin, le cadenas reste sur l'écran. Il représente une promesse financière utilisée dans un parcours de recrutement trompeur, pas un reçu bancaire. La question du dépôt initial et des paiements individuels reste ouverte; elle ne doit pas recouvrir le constat central des documents rapportés : des emplois civils et de fortes primes servaient à attirer des étrangers vers un engagement militaire en Russie.
 
 ## Images et son
 

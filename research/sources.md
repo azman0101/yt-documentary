@@ -9,6 +9,7 @@ Les identifiants ci-dessous relient chaque séquence à une source. Les rapports
 - **O** · [OpenAI, décembre](https://oai.link/disrupting-deceptive-war-recruitment-russia). Key takeaways et Target’s view. Comparer les périmètres avant de compter les pays ou les personnes. Un témoignage publicitaire reproduit dans le rapport reste un objet d’enquête.
 - **I** · [INPACT / All Eyes on Wagner, 15 décembre](https://alleyesonwagner.org/2026/12/15/stalking-you-to-death/). L’équipe décrit un contact en février, une inscription sur émulateur et l’étude de la version 1.2.98. Anthropic lui a transmis des éléments. Distinguer leurs observations propres des pièces partagées.
 - **Z** · [CITE Zimbabwe, reportage sur les familles et les rapatriements](https://cite.org.zw/zim-arrests-russia-recruiters-struggles-to-repatriate-deceased/). Contexte local. Aucun rattachement individuel à la cohorte de septembre établi ici.
+- **J** · [Commission d'enquête indépendante de l'ONU sur l'Ukraine, rapport A/81/440](https://digitallibrary.un.org/record/4132541/files/A_81_440-EN.pdf). Constate des recrutements d'hommes étrangers par de fausses promesses d'emploi et de rémunération, dans plusieurs pays; contexte général distinct de l'opération OneClickVisa. Ne pas attribuer les cas du rapport à Skala.
 
 ## Pièces techniques téléchargées
 

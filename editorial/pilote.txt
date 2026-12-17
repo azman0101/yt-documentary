@@ -1,15 +1,11 @@
-Sur cet écran, il y a treize mille cinq cent sept dollars. Juste à côté, un cadenas.
+Treize mille cinq cent sept dollars. C'est le solde affiché dans l'application OneClickVisa, verrouillé jusqu'à l'arrivée en Russie.
 
-C'est la capture d'une application de voyage, OneClickVisa. Pour débloquer la somme, il faut d'abord arriver en Russie.
+Dans les annonces, la promesse est celle d'un emploi civil, d'un voyage payé et d'une prime importante. L'écran donne un chiffre à cette promesse. Il peut aussi servir d'appât : faire croire au candidat que l'argent l'attend au bout du trajet.
 
-Mais où est cet argent ? Les enquêteurs n'ont pas pu établir qui l'avait déposé. Ni s'il existait ailleurs que sur l'écran.
+Mais les documents examinés par Anthropic décrivent un autre scénario. Des candidats attirés par des postes non combattants devaient être incorporés comme soldats en première ligne après leur arrivée. Et les organisateurs ne prévoyaient pas de verser intégralement les quinze mille dollars annoncés.
 
-Ce qu'ils ont retrouvé, ce sont les coulisses. Trois cent quatre-vingt-dix dollars de publicité en une seule journée. Un robot qui se fait passer pour un recruteur. Mille cent cinquante-trois contacts et seize passeports.
+Ce n'est pas une histoire isolée. Des enquêtes internationales documentent des hommes étrangers attirés en Russie par de fausses promesses d'emploi et de salaire, puis trompés sur leur affectation. L'ONU décrit ce schéma dans plusieurs pays; Anthropic dit que l'opération OneClickVisa fait partie d'un ensemble plus large de campagnes de recrutement trompeur.
 
-Certaines annonces promettaient quinze mille dollars à l'arrivée, et un poste loin des combats. Mais d'après les modèles financiers examinés par Anthropic, cette prime n'a jamais été prévue pour être versée en entier. Et les documents évoquent un engagement dans l'armée russe.
+Le solde de l'application n'est pas la preuve d'un dépôt bancaire. C'est une promesse affichée dans le parcours de recrutement. Qui alimentait le compte et quels montants ont réellement été versés restent inconnus. Cette question financière ne change pas ce que les annonces et les documents décrivent : une prime utilisée pour attirer des candidats vers un engagement militaire dissimulé derrière une offre civile.
 
-Autre détail. Anthropic dit que Claude servait à gérer l'opération. Nous le précisons par transparence. Anthropic est notre source principale et une partie concernée.
-
-Les rapports attribuent l'opération à l'entreprise Skala. Selon Reuters, cette entreprise nie toute participation au recrutement.
-
-Alors, avant de monter dans l'avion, que pouvait vérifier un candidat ?
+Anthropic attribue le développement et la gestion de l'opération à Skala. OpenAI publie des constats dont l'enquête a commencé après un signalement d'Anthropic. Skala, de son côté, nie participer au recrutement dans une réponse publiée par Reuters. Voici les éléments et la contestation; le démenti n'efface pas les documents rapportés par les enquêteurs.
