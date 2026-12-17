@@ -1,4 +1,3 @@
-/Users/jboulanger/.rvm/scripts/rvm:29: operation not permitted: ps
 """Render the 101 editorial cards as evidence screens in a 3D studio (Blender)."""
 import argparse
 import json
