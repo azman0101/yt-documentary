@@ -1,6 +1,6 @@
 # Rendu audiovisuel complet
 
-Le storyboard complet est converti en un master vidéo local à partir des 101 segments narrés, du manifeste Whisper et des scènes éditoriales de chapitre. Le rendu crée des panneaux d'enquête originaux, un titre de cinq secondes, un générique de huit secondes, 570 sous-titres français et une piste de narration AAC. Les masters WAV et FLAC sans perte restent disponibles à côté de la vidéo.
+Le storyboard complet est converti en un master vidéo local à partir des 101 segments narrés, du manifeste Whisper et des scènes éditoriales de chapitre. Le rendu crée des panneaux d'enquête originaux, un titre de cinq secondes, un générique de huit secondes, 572 sous-titres français et une piste de narration AAC. Les masters WAV et FLAC sans perte restent disponibles à côté de la vidéo.
 
 Les compositions différencient téléphone, documents, réseau, chronologie et limites. Les interfaces simulées portent « Reconstitution » ; les autres infographies portent « Schéma original ». Les sources affichées dans un plan sont des références de chapitre, et les attributions précises restent dans le conducteur et les sous-titres. Aucun média n'est présenté comme une pièce authentique.
 
@@ -33,3 +33,15 @@ uv run python scripts/render_documentary.py --3d-animation
 ```
 
 Le renderer conserve un proxy 2 i/s et un rapport d'animation. L'interpolation optique peut déformer brièvement les détails fins; vérifier les textes aux transitions et les coupes, puis garder la revue visuelle humaine à `pending` jusqu'au visionnage réel. La variante `--3d-studio` reste disponible en secours.
+
+
+### Reprise à partir des échantillons présents
+
+Après avoir rendu à nouveau toute scène dont la carte ou la durée a changé, le helper vérifie que chaque échantillon de mouvement requis existe, reconstruit le proxy avec les durées du manifeste, puis produit le master animé :
+
+```sh
+"/Applications/Blender.app/Contents/MacOS/Blender" --background --python scripts/render_documentary_animation.py -- --export-dir exports/documentaire-complet --assemble-existing-samples --keep-samples
+uv run python scripts/render_documentary.py --3d-animation
+```
+
+Le contrôle de durée s’appuie sur un proxy sans images B afin que la durée du conteneur corresponde à la chronologie vidéo. `--keep-samples` conserve les images sources si l’assemblage doit être repris.
