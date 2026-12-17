@@ -24,6 +24,10 @@ Après les coordonnées, le script demande une image du passeport. La demande es
 
 Les chiffres restent séparés à l'écran parce que le même identifiant peut apparaître dans plusieurs échanges, et parce que les sources ne publient pas la méthode complète de déduplication pour cette journée. Nous ne savons pas si les vingt-neuf dossiers correspondent à vingt-neuf personnes distinctes, ni si chaque passeport a été remis par une personne consentante.
 
+Le rapport détaille aussi l'écart entre conversations et contacts. Sur cette journée, les annonces ont conduit à 2 326 messages, pour 1 153 contacts enregistrés, puis 29 dossiers ouverts, 16 passeports recueillis et 7 inscriptions à l'application. Anthropic indique que ces chiffres couvrent deux bureaux. Le coût publicitaire rapporté est de 0,34 dollar par contact ; ce ratio décrit l'acquisition de contacts, pas le coût d'un candidat arrivé.
+
+Le tableau de bord fixait un objectif de mille contacts par jour à l'équipe marketing. Chaque responsable devait traiter trente contacts quotidiennement et faire parvenir au moins trois recrues en Russie par mois. Ce sont des quotas internes, non des résultats démontrés. Le rapport mentionne également une prime de parrainage de mille dollars promise aux recrues qui feraient venir d'autres personnes. La chaîne pouvait donc se prolonger après le premier contact, sans que nous sachions combien de personnes ont accepté ce rôle.
+
 À ce stade, le schéma montre une collecte organisée. Il ne prouve ni le recrutement effectif de chaque contact, ni le contrôle juridique de chaque outil, ni le sort d'un individu donné.
 
 ## Images et son

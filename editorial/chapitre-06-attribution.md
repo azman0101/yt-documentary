@@ -14,6 +14,10 @@ Skala a répondu à Reuters qu'elle se considérait comme un prestataire de logi
 
 Le montage place côte à côte l'évaluation d'Anthropic, les éléments d'OpenAI et le démenti rapporté. Il sépare aussi trois questions : qui a construit les outils, qui a organisé les conversations et qui a pris les décisions. Les documents publics décrivent des rôles et des échanges ; ils ne permettent pas toujours de les attribuer à une personne précise.
 
+Un autre volet concerne d'éventuels contacts avec des services russes. Anthropic rapporte avoir examiné deux lettres qui semblaient provenir d'organismes de recrutement militaire et demandaient aux gardes-frontières d'admettre des personnes pour une sélection liée au recrutement. Les dates coïncidaient avec des arrivées prévues dans le CRM, selon le rapport. Anthropic précise ne pas avoir pu confirmer l'authenticité officielle des lettres.
+
+La même enquête dit n'avoir trouvé aucun élément démontrant que ces services dirigeaient ou finançaient Skala. Cette absence de preuve n'établit pas l'inverse ; elle borne seulement la conclusion que l'on peut tirer des pièces examinées. Nous ne montrerons donc ni sceau officiel recréé, ni flèche de commandement entre la société et un service. La proximité d'une date, un document non authentifié et une attribution d'entreprise sont des faits différents.
+
 Nous pouvons rendre visible le raisonnement des sources. Nous ne pouvons pas transformer leur attribution en verdict judiciaire.
 
 ## Images et son

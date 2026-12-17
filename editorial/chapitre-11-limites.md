@@ -12,6 +12,10 @@ Une autre limite se trouve dans les fichiers techniques rendus publics. Le ZIP �
 
 Enfin, les plateformes ont suspendu des comptes et publié leurs analyses. Cette action ne démontre pas à elle seule que toute l'activité a cessé. Les réseaux peuvent changer de nom, de service ou de pays, mais nous ne pouvons pas affirmer qu'ils l'ont fait sans éléments nouveaux.
 
+Les plateformes décrivent des mesures sur leurs propres services : comptes bannis, pages retirées et partage d'indicateurs. Anthropic dit aussi avoir détecté de nouveaux comptes après les premières fermetures ; Meta rapporte avoir surveillé des tentatives de retour. Ces annonces renseignent sur les interventions observées par les entreprises. Elles ne constituent pas un audit indépendant de toute l'infrastructure et ne prouvent pas que chaque activité connexe s'est arrêtée.
+
+La coopération entre plateformes est nécessaire pour voir une chaîne qui traverse réseaux sociaux, messageries, hébergement, paiements et outils d'IA. Elle crée aussi une dépendance documentaire : une entreprise peut transmettre à une autre une piste ou des indicateurs, et plusieurs rapports peuvent ensuite reprendre les mêmes éléments. Nous devons donc afficher qui a observé quoi, qui a partagé quoi et ce qui n'a pas été vérifié séparément.
+
 Skala nie, auprès de Reuters, toute participation au recrutement. Les enquêtes d'Anthropic, d'OpenAI et d'INPACT décrivent des indices et des documents de nature différente. Certaines se recoupent, certaines dépendent d'un signalement ou d'un partage. Le démenti, les limites et les questions sans réponse appartiennent tous au dossier.
 
 Ce que nous pouvons établir ici est plus restreint : des offres et des outils ont été décrits par plusieurs enquêteurs ; des promesses apparaissaient dans les annonces et l'application ; des documents examinés par Anthropic présentaient d'autres montants et un engagement militaire. Les paiements effectifs, le parcours de chaque personne et la responsabilité juridique de chacun ne sont pas établis par notre travail.

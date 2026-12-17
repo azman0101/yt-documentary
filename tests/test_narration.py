@@ -2,13 +2,17 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from narration import extract, normalize, segments, digest, scores
+from narration import extract, extract_voiceover, extract_documentary, normalize, segments, digest, scores
 
 class NarrationTests(unittest.TestCase):
     def test_extract_excludes_instructions(self):
         self.assertEqual(extract('# Titre\n## Pilote • texte\n\nBonjour.\n\n## Montage\nNe pas lire.'),'Bonjour.\n')
         with self.assertRaises(ValueError): extract('Aucun pilote')
         with self.assertRaises(ValueError): extract('## Pilote\n| Instruction |')
+    def test_extract_chapter_voiceover_excludes_montage_notes(self):
+        source='## Après le pilote : voix off proposée\n\nUn chiffre peut être une promesse.\n\n## Plans à fabriquer\nNe pas lire.'
+        self.assertEqual(extract_voiceover(source),'Un chiffre peut être une promesse.')
+        with self.assertRaises(ValueError): extract_voiceover('## Images et son\nPas de voix off.')
     def test_boundaries_and_context(self):
         rules=[{'term':'Scaler','replacement':'Scaleur','context':'GPU'}]
         self.assertEqual(normalize('GPU Autoscaler Scaler',rules)[0],'GPU Autoscaler Scaleur')
@@ -30,6 +34,13 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(text,extract((root/'editorial/conducteur.md').read_text()))
         self.assertNotIn('##',text)
         self.assertNotIn('Montage',text)
+    def test_full_documentary_includes_opening_and_all_chapters(self):
+        sections=extract_documentary()
+        self.assertEqual(len(sections),12)
+        self.assertEqual(sections[0][0],'Ouverture')
+        self.assertTrue(sections[1][0].startswith('Chapitre 1'))
+        self.assertTrue(sections[-1][0].startswith('Chapitre 11'))
+        self.assertTrue(all(body.strip() and '##' not in body for _,body in sections))
     def test_seed_and_revision_change_signal_key(self):
         base={'text':'Bonjour','revision':'abc','seed':42}
         self.assertNotEqual(digest(base),digest({**base,'seed':43}))

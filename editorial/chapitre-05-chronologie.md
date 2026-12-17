@@ -16,6 +16,8 @@ En août, des domaines portant le nom Skala apparaissent dans les registres cons
 
 Pour chaque date, la frise distingue trois choses : l'enregistrement du domaine, la première observation publique rapportée et l'interprétation de la source. Une page archivée peut prouver qu'un contenu était visible à une date donnée ; elle ne révèle pas nécessairement qui l'a mis en ligne. Une adresse IP commune peut relier des services techniques ; elle ne prouve pas à elle seule une direction commune.
 
+INPACT indique que le site OneClickVisa et onze autres domaines interconnectés partageaient une adresse IP. L'équipe décrit une infrastructure complétée par vagues au fil de 2026. C'est un indice technique utile pour cartographier des services qui communiquent ; une même adresse peut toutefois héberger plusieurs domaines sans qu'ils aient tous le même propriétaire. Le schéma montrera l'observation d'hébergement comme telle, puis réservera le mot « contrôle » aux liens que la source documente séparément.
+
 Cette chronologie montre un décalage entre des traces d'infrastructure et l'existence juridique de la société. Elle ne prouve pas, à elle seule, qui contrôlait ces domaines avant juillet, ni pourquoi ils ont été créés.
 
 Les chercheurs d'Anthropic relient plusieurs services par leurs adresses, leurs pages et les documents examinés. INPACT décrit de son côté des domaines et des interfaces observés pendant sa propre enquête. Ces travaux se recoupent, mais une partie des informations a circulé entre enquêteurs. Nous ne les additionnons pas comme deux confirmations indépendantes à chaque étape.

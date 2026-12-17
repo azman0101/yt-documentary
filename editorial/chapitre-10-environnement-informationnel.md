@@ -10,6 +10,10 @@ Anthropic et INPACT décrivent des sites présentés comme des médias, qui publ
 
 Ces similitudes peuvent soutenir l'hypothèse d'une production coordonnée. Une reprise d'article, une plateforme technique commune ou un hébergement partagé ne suffisent pas seuls à identifier un auteur. Nous montrons donc les indices un à un et nous attribuons la conclusion aux enquêteurs qui les ont rapprochés.
 
+INPACT nomme trois sites créés dans une fenêtre de quarante-huit heures en mai : Afri Beat, ZW Today et Zim Daily. Deux d'entre eux se concentraient sur le Zimbabwe. Selon l'enquête, leurs pages et leurs articles reprenaient un modèle technique, textuel et politique commun. Le rapport décrit aussi un aller-retour entre ces sites et l'application : celle-ci orientait les utilisateurs vers des articles censés confirmer la crédibilité de OneClickVisa.
+
+Cette boucle peut donner l'impression que plusieurs sources indépendantes valident une même marque, alors que le lecteur est renvoyé vers des pages liées entre elles. C'est une hypothèse sur l'effet recherché, pas une mesure de l'effet réel. Les liens et les ressemblances sont observables dans les éléments cités ; nous n'avons ni statistiques d'audience, ni preuve qu'un candidat donné ait consulté ces pages avant de décider.
+
 Le rôle de ces pages, selon les rapports, était aussi de rendre la marque plus crédible dans les résultats de recherche. Nous ne disposons pas d'une mesure montrant combien de candidats les ont consultées, ni si elles ont modifié une décision.
 
 La question n'est pas seulement : ce contenu est-il faux ? C'est aussi : qui l'a produit, qui l'a repris, et qui l'a vu ? Sur ces trois points, les sources publiques n'apportent pas le même niveau de réponse.

@@ -25,6 +25,27 @@ def extract(text):
         raise ValueError('Instructions dans le texte de narration')
     return result + '\n'
 
+def extract_voiceover(text):
+    match = re.search(r'^## (?:Après le pilote\s*:\s*)?voix off proposée\s*\n(.*?)(?=^## |\Z)', text, re.M | re.S | re.I)
+    if not match:
+        raise ValueError('Section de voix off absente')
+    result = match[1].strip()
+    if any(line.startswith(('#', '|', '**')) for line in result.splitlines()):
+        raise ValueError('Instructions présentes dans le texte de voix off')
+    return result
+
+def extract_documentary():
+    conductor = (ROOT/'editorial/conducteur.md').read_text()
+    sections = [('Ouverture', extract(conductor))]
+    chapters = sorted((ROOT/'editorial').glob('chapitre-*.md'))
+    if not chapters:
+        raise ValueError('Aucun chapitre éditorial trouvé')
+    for path in chapters:
+        source = path.read_text()
+        title = source.splitlines()[0].lstrip('# ').strip()
+        sections.append((title, extract_voiceover(source)))
+    return sections
+
 def normalize(text, rules):
     changes = []
     for rule in rules:
@@ -80,7 +101,7 @@ def report(rows, out):
     cards = []
     for row in rows:
         key = row['key']
-        cards.append(f'''<article id="s{row['index']}"><h2>Segment {row['index']+1}</h2>
+        cards.append(f'''<article id="s{row['index']}"><h2>{html.escape(row.get('chapter', 'Pilote'))} · segment {row['index']+1}</h2>
 <audio controls src="{html.escape(row['audio'])}"></audio>
 <div class="texts"><p>{html.escape(row['editorial'])}</p><p>{html.escape(row['tts'])}</p></div>
 <pre>{html.escape(json.dumps(row.get('qa', {}), ensure_ascii=False, indent=2))}</pre>
@@ -101,11 +122,27 @@ def main():
     parser.add_argument('--mode', choices=['sentence', 'paragraph'], default='sentence')
     parser.add_argument('--retries', type=int, default=1)
     parser.add_argument('--qa-model', default='small')
+    parser.add_argument('--full-documentary', action='store_true', help='Générer le texte complet dans exports/documentaire-complet, sans remplacer le pilote.')
     args = parser.parse_args()
-    text = extract((ROOT/'editorial/conducteur.md').read_text())
-    (ROOT/'editorial/pilote.txt').write_text(text)
-    (ROOT/'editorial/pilote.sha256').write_text(hashlib.sha256(text.encode()).hexdigest()+'  pilote.txt\n')
+    if args.full_documentary:
+        sections = extract_documentary()
+        text = '\n\n'.join(body.strip() for _, body in sections).strip()+'\n'
+        out = ROOT/'exports/documentaire-complet'
+        out.mkdir(parents=True, exist_ok=True)
+        editorial_path = out/'documentaire.txt'
+        digest_path = out/'documentaire.sha256'
+        units = [(chapter, sentence) for chapter, body in sections for sentence in segments(body, args.mode)]
+    else:
+        text = extract((ROOT/'editorial/conducteur.md').read_text())
+        editorial_path = ROOT/'editorial/pilote.txt'
+        digest_path = ROOT/'editorial/pilote.sha256'
+        out = ROOT/'exports'
+        units = [('Ouverture', sentence) for sentence in segments(text, args.mode)]
+    editorial_path.write_text(text)
+    digest_path.write_text(hashlib.sha256(text.encode()).hexdigest()+f'  {editorial_path.name}\n')
     if args.action == 'extract':
+        if args.full_documentary:
+            print(f'Texte complet extrait : {len(units)} segments, {len(text.split())} mots')
         return
     import numpy as np
     import soundfile as sf
@@ -116,7 +153,7 @@ def main():
     from faster_whisper import WhisperModel
     cfg = json.loads((ROOT/'config/narration.json').read_text())
     rules = json.loads((ROOT/'config/pronunciation.json').read_text())['rules']
-    out = ROOT/'exports'; cache = out/'segments'; cache.mkdir(parents=True, exist_ok=True)
+    cache = out/'segments'; cache.mkdir(parents=True, exist_ok=True)
     began = time.perf_counter()
     model_path = snapshot_download(cfg['model'], revision=cfg['revision'])
     download_seconds = time.perf_counter()-began
@@ -126,7 +163,10 @@ def main():
     # One model per process, sequential GPU baseline. ASR stays on CPU.
     asr = WhisperModel(args.qa_model, device='cpu', compute_type='int8')
     rows = []; hits = 0; generated_seconds = 0
-    for idx, editorial in enumerate(segments(text, args.mode)[:args.limit]):
+    expected_units = units
+    if args.limit is not None:
+        units = units[:args.limit]
+    for idx, (chapter, editorial) in enumerate(units):
         spoken, changed = normalize(editorial, rules)
         sensitive = [r['term'] for r in rules if re.search(r'\b'+re.escape(r['term'])+r'\b', editorial)]
         cap = min(2048, max(180, len(spoken)*5))
@@ -180,7 +220,7 @@ def main():
                     max_silence_seconds=longest*.1, human_review='pending',
                     words=[{'word':w.word,'start':w.start,'end':w.end} for s in chunks for w in (s.words or [])])
                 row['qa']=qa; save(metadata,row)
-            row.update(index=idx, editorial=editorial, tts=spoken, changed=changed, sensitive=sensitive)
+            row.update(index=idx, chapter=chapter, editorial=editorial, tts=spoken, changed=changed, sensitive=sensitive)
             selected = row
             if not row['qa']['alerts']: break
         rows.append(selected)
@@ -188,9 +228,12 @@ def main():
         print(json.dumps({'segment':idx+1,'duration':selected['duration'],'qa':selected['qa']['alerts']},ensure_ascii=False),flush=True)
     save(out/'metrics.json', {'model':cfg,'download_seconds':download_seconds,'load_seconds':load_seconds,
         'generation_seconds_this_run':generated_seconds,'audio_seconds':sum(r['duration'] for r in rows),
-        'cache_hits':hits,'segments':len(rows),'cloud_cost':0,'electricity_cost':'not measured'})
+        'cache_hits':hits,'segments':len(rows),'expected_segments':len(expected_units),
+        'complete':len(rows)==len(expected_units),'cloud_cost':0,'electricity_cost':'not measured'})
     if any(r['qa']['alerts'] for r in rows):
         raise SystemExit('QA failures: inspect listen.html before assembly')
+    if len(rows) != len(expected_units):
+        raise SystemExit('Narration partielle : le manifeste est conservé pour reprise, aucun master complet n’a été assemblé.')
     (out/'concat.txt').write_text(''.join(f"file '{r['audio']}'\n" for r in rows))
     run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(out/'concat.txt'),'-c:a','flac',str(out/'narration-original.flac')])
     # Measured two-pass loudness, never speed up the voice to fit a timeline.
@@ -200,7 +243,7 @@ def main():
     run(['ffmpeg','-y','-v','error','-i',str(out/'narration-original.flac'),'-af',filt,'-ar','24000','-ac','1','-c:a','pcm_s16le',str(out/'narration.wav')])
     run(['ffmpeg','-y','-v','error','-i',str(out/'narration.wav'),'-c:a','flac',str(out/'narration.flac')])
     from artifact_integrity import write_receipt
-    write_receipt(out,ROOT/'editorial/pilote.txt')
+    write_receipt(out,editorial_path)
 
 if __name__ == '__main__':
     main()
