@@ -10,6 +10,12 @@ INPACT situe en janvier 2026 la création du site OneClickVisa, puis repère que
 
 La société Skala Technologies LLC a été enregistrée à Moscou le 23 juillet, selon les registres consultés par Anthropic. Des domaines portant le nom Skala ont ensuite été enregistrés en août ; le site public de l'entreprise apparaît en septembre.
 
+Entre ces premières traces et l'immatriculation, les composants s'accumulent. INPACT situe le lancement d'une application environ un mois après la création du site, avec un téléchargement depuis un domaine dédié. L'enquête décrit aussi plusieurs sous-domaines présentés comme des services de chat, de console ou de mise à jour. Leur nom suggère une fonction ; leur nom, à lui seul, ne prouve pas qu'elle ait été utilisée.
+
+En août, des domaines portant le nom Skala apparaissent dans les registres consultés par Anthropic. Le site public de Skala est enregistré fin septembre. En novembre, INPACT repère encore un nouveau domaine associé à l'écosystème. Il est donc plus juste de montrer une infrastructure qui évolue par étapes que de dessiner une organisation figée dès janvier.
+
+Pour chaque date, la frise distingue trois choses : l'enregistrement du domaine, la première observation publique rapportée et l'interprétation de la source. Une page archivée peut prouver qu'un contenu était visible à une date donnée ; elle ne révèle pas nécessairement qui l'a mis en ligne. Une adresse IP commune peut relier des services techniques ; elle ne prouve pas à elle seule une direction commune.
+
 Cette chronologie montre un décalage entre des traces d'infrastructure et l'existence juridique de la société. Elle ne prouve pas, à elle seule, qui contrôlait ces domaines avant juillet, ni pourquoi ils ont été créés.
 
 Les chercheurs d'Anthropic relient plusieurs services par leurs adresses, leurs pages et les documents examinés. INPACT décrit de son côté des domaines et des interfaces observés pendant sa propre enquête. Ces travaux se recoupent, mais une partie des informations a circulé entre enquêteurs. Nous ne les additionnons pas comme deux confirmations indépendantes à chaque étape.
