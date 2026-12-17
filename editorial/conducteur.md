@@ -26,8 +26,8 @@ Alors, avant de monter dans l'avion, que pouvait vérifier un candidat ?
 |---|---|---|
 | 00:00–02:00 | Que vaut le solde ? E04, E01 | Pilote ci-dessus. Silence après le montant. Dessiner l’écran à partir de la figure OneClickBank de A. Titre après la question. |
 | 02:00–05:30 | Que cherchent les familles ? Z, E09 | Une carte sobre situe le Zimbabwe. Prévoir un entretien consenti avec un journaliste local. À défaut, attribuer le contexte à CITE sans incarner une victime. |
-| 05:30–09:00 | Comment devient-on une fiche ? E01–03 | Faire apparaître le relevé du 27 août, puis retourner la page au 28. ReloCare critique l’ancienne marque. |
-| 09:00–14:00 | Que livre-t-on avec son passeport ? E04–05 | Deux couches graphiques séparent interface et permissions. Expliquer une seule fonction à la fois. |
+| 05:30–09:00 | [Comment une annonce devient un dossier](chapitre-03-recrutement.md) · E01–03 | Faire apparaître le relevé du 27 août, puis retourner la page au 28. ReloCare critique l’ancienne marque. |
+| 09:00–14:00 | [L’application et les permissions](chapitre-04-application.md) · E04–05 | Deux couches graphiques séparent interface et permissions. Expliquer une seule fonction à la fois. |
 | 14:00–18:00 | Qui organise le travail ? E06, E12 | Frise de janvier à décembre. Domaine en janvier, enquête en février, immatriculation en juillet, annonces en août, détection en septembre. Montrer les limites des traces techniques. |
 | 18:00–22:00 | Qu’ont vu les plateformes ? E07 | Alterner paie, gestion de dossiers et refus rapportés. Dater les observations et rappeler les intérêts des éditeurs. |
 | 22:00–26:30 | Qui peut disposer de l’argent ? E08 | Trois colonnes distinguent promesse, budget interne et paiement vérifié. Laisser cette dernière explicitement inconnue. |
