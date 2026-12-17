@@ -19,9 +19,10 @@ Le scénario complet utilise un répertoire séparé et ne remplace pas l'audio 
 ```sh
 uv run python scripts/narration.py extract --full-documentary --mode paragraph
 HF_HUB_DISABLE_XET=1 uv run python scripts/narration.py generate --full-documentary --mode paragraph --retries 1
+uv run python scripts/build_documentary_storyboard.py
 ```
 
-Le texte généré, le manifeste, les contrôles, les maîtres audio et le rapport d'écoute sont placés sous `exports/documentaire-complet/`. Le manifeste indique aussi le chapitre de chaque segment. Une génération limitée conserve ses résultats partiels mais ne produit pas de master complet. La narration entière existe : 101 segments, 33 min 30,46 s, zéro alerte automatique générale, écoute humaine encore en attente. Le rendu vidéo intégral n'est pas encore implémenté.
+Le texte généré, le manifeste, les contrôles, les maîtres audio et le rapport d'écoute sont placés sous `exports/documentaire-complet/`. Le manifeste indique aussi le chapitre de chaque segment. Une génération limitée conserve ses résultats partiels mais ne produit pas de master complet. La narration entière existe : 101 segments, 33 min 30,46 s, zéro alerte automatique générale, écoute humaine encore en attente. `build_documentary_storyboard.py` vérifie le reçu, les fichiers audio et les durées, puis crée `scenes.json` et `storyboard.html` dans le même dossier. Le storyboard reprend les cues et réserves écrits dans chacun des onze chapitres, ajoute les timecodes mesurés et ouvre chaque segment audio. Les sources listées sont des références de chapitre ; l'attribution précise reste portée par le texte et doit être conservée dans chaque plan. Les validations éditoriales et sonores restent « en attente ». Le rendu vidéo intégral n'est pas encore implémenté.
 
 Les poids sont fixés par révision dans `config/narration.json`. Qwen CustomVoice accepte le français et fournit des voix de catalogue ; Ryan est une voix de catalogue anglophone utilisée ici en français, pas une voix française dédiée. [Carte Qwen](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice), [conversion MLX 8 bit](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit) : Apache-2.0. MLX Audio 0.6.12 : MIT, selon les métadonnées installées.
 
