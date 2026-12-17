@@ -1,14 +1,25 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from render_documentary import (  # noqa: E402
-    caption_ranges, quantized_durations, stamp, visual_kind, wrap_caption,
+    caption_ranges, prepare_title_and_credits, quantized_durations, stamp, visual_kind, wrap_caption,
 )
 
 
 class DocumentaryRendererTests(unittest.TestCase):
+    def test_3d_title_and_credits_are_not_replaced_by_flat_cards(self):
+        with tempfile.TemporaryDirectory() as directory:
+            opening = Path(directory) / 'title.png'
+            credits = Path(directory) / 'credits.png'
+            opening.write_bytes(b'blender title')
+            credits.write_bytes(b'blender credits')
+            prepare_title_and_credits({}, True, opening, credits)
+            self.assertEqual(opening.read_bytes(), b'blender title')
+            self.assertEqual(credits.read_bytes(), b'blender credits')
+
     def test_subtitles_keep_editorial_wording_and_follow_measured_intervals(self):
         editorial = "Sur cet écran, la somme s'affiche. Le paiement reste inconnu."
         words = [

@@ -10,9 +10,9 @@ uv run python scripts/build_documentary_storyboard.py
 uv run python scripts/render_documentary.py --3d-studio
 ```
 
-Le renderer Blender place les panneaux de preuve sur un moniteur physique dans un studio sombre, avec des objets d'enquête abstraits propres au chapitre et un léger déplacement d'axe entre les segments. Pour un parcours sans GPU ou sans Blender, `uv run python scripts/render_documentary.py` génère les infographies originales en plein cadre.
+Le renderer Blender place les panneaux de preuve sur un moniteur physique dans un studio sombre, avec des objets d'enquête abstraits propres au chapitre et un léger déplacement d'axe entre les segments. L'assemblage préserve également les rendus Blender du titre et du générique, puis applique aux images fixes un très lent zoom et panoramique numérique continu. Ce mouvement ne constitue pas encore une animation 3D continue des objets. Pour un parcours sans GPU ou sans Blender, `uv run python scripts/render_documentary.py` génère les infographies originales en plein cadre.
 
-Les sorties sont dans `exports/documentaire-complet/` : `documentaire-complet.mp4`, `documentaire.srt`, `render-report.json`, `ffprobe-documentaire.json`, `documentaire-complet.sha256`, les 101 images sous `visuals/` et `contact-sheet-chapters.jpg`. Les exports sont locaux et ignorés par Git.
+Les sorties sont dans `exports/documentaire-complet/` : `documentaire-complet.mp4`, `documentaire.srt`, `render-report.json`, `ffprobe-documentaire.json`, `documentaire-complet.sha256`, les 101 images infographiques sous `visuals/`, leurs rendus Blender sous `visuals-3d/` et `contact-sheet-chapters-3d.jpg`. Les exports sont locaux et ignorés par Git.
 
 Le rendu vérifie le reçu d'intégrité de la narration, les 101 fichiers audio, la complétude du manifeste, la cohérence du conducteur, les dimensions 1920 × 1080, 25 i/s, les pistes H.264/AAC/mov_text, la durée, la sonie intégrée et le true peak AAC. La dernière mesure s'effectue après compression : la cible est −16 LUFS ±1 et au plus −1,5 dBTP.
 

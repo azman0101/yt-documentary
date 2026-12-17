@@ -1,4 +1,4 @@
-# Contradiction publiée et périmètres — 16 décembre 2026
+# Contradiction publiée et périmètres — état au 17 décembre 2026
 
 ## Réponse de Skala publiée par Reuters
 
@@ -10,7 +10,7 @@ Cette réponse doit accompagner l'attribution discutée en E06. Il s'agit d'une 
 
 ## Rapport OpenAI désormais accessible
 
-[O — rapport OpenAI, décembre 2026](https://disrupting-deceptive-war-recruitment-russia.openai.chatgpt.site/), sections What in the world et Where in the world.
+[O — rapport OpenAI, publié le 15 décembre 2026](https://oai.link/disrupting-deceptive-war-recruitment-russia), sections What in the world, Who’s behind it et How it’s going.
 
 OpenAI indique avoir commencé son enquête après un signalement d'Anthropic, puis avoir partagé ses résultats avec cette entreprise et d'autres plateformes. Ses observations ne doivent donc pas être présentées comme une confirmation entièrement indépendante.
 
@@ -23,3 +23,26 @@ Le rapport évoque environ 70 recrues depuis 2025, selon les registres de l'opé
 - Droit de réponse : conserver les questions préparées ; préciser qu'une réponse antérieure existe, sans prétendre avoir sollicité l'entreprise.
 
 Le texte commun du pilote a été réécrit le 16 décembre 2026 et mentionne désormais le démenti de Skala rapporté par Reuters, ainsi que le rôle de Claude chez les organisateurs. Les essais de voix antérieurs ne sont plus comparables à ce texte. Avant diffusion du film, la contradiction doit figurer dans chaque montage concerné. Aucun contact supplémentaire effectué, aucun média Reuters reproduit.
+
+## Mise à jour des dépendances et des chiffres — 17 décembre 2026
+
+Les rapports publics ajoutent des dépendances explicites qu'il faut conserver dans le récit :
+
+- **OpenAI → Anthropic.** Le rapport d'OpenAI indique que son enquête a commencé après un signalement d'Anthropic; OpenAI dit ensuite avoir partagé ses résultats avec Anthropic, Meta et d'autres plateformes. Ses constats sur la même opération ne sont donc pas une corroboration entièrement indépendante.
+- **Anthropic → INPACT.** Anthropic dit avoir transmis des détails à INPACT. L'enquête d'INPACT comporte des observations propres, notamment l'inscription sur émulateur et l'analyse de l'application, mais les informations publiées après ce partage ne doivent pas être décrites sans nuance comme totalement indépendantes.
+- **Meta.** La section sur les plateformes Meta est présentée comme une contribution au rapport Anthropic; son inclusion dans ce rapport ne constitue pas une publication tierce supplémentaire.
+- **Reuters.** Reuters publie le démenti reçu de Skala et rapporte les chiffres communiqués par les entreprises. La réponse de Skala reste un propos attribué; elle ne vérifie ni ne réfute à elle seule les éléments documentaires.
+
+Références : [rapport OpenAI](https://oai.link/disrupting-deceptive-war-recruitment-russia), [rapport Anthropic](https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia), [enquête INPACT](https://alleyesonwagner.org/2026/12/15/stalking-you-to-death/), [article Reuters repris par Investing.com](https://www.investing.com/news/stock-market-news/russian-firm-used-ai-to-lure-foreign-men-to-fight-in-ukraine-ai-companies-say-5088020).
+
+### Chiffres non interchangeables
+
+OpenAI rapporte environ **70 000 leads revendiqués** dans le monde, en précisant que même une réaction négative à une publicité pouvait compter comme un lead, et environ **70 recrues revendiquées depuis 2025**. Ce sont des chiffres tirés de registres de l'opération, rapportés par OpenAI; ils ne sont pas un comptage indépendant de personnes ayant signé ou voyagé.
+
+Anthropic rapporte pour **septembre 2026** environ **190 entrées** dans le pipeline, au moins **61 dossiers traités pour visa**, au moins **15 arrivées enregistrées** et **une personne enregistrée comme ayant achevé l'engagement**. Ces nombres décrivent un mois et des étapes différentes. Ils ne réfutent pas directement le chiffre OpenAI « depuis 2025 », mais les définitions et sources doivent être harmonisées avant toute comparaison. Ne pas additionner ces groupes, calculer un taux entre eux, ni appeler les 70 000 leads des candidats ou des personnes intéressées.
+
+La même discipline vaut pour les chiffres du 27 août d'Anthropic : **2 326 messages** ne sont pas **1 153 leads**, qui ne sont pas **29 dossiers**, **16 passeports** ou **7 installations**. Les sept étapes ne permettent pas de connaître un taux de conversion vers les arrivées ou les contrats.
+
+### Conséquence de montage
+
+Montrer les organisations sur des lignes de source distinctes avec les flèches de partage nommées; distinguer les observations propres des informations reçues. Pour les nombres, afficher source, période, unité et niveau de vérification. La fiche de reprise conserve les définitions à vérifier avant de condenser ces données dans un seul graphique.
