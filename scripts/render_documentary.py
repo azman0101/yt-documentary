@@ -413,6 +413,15 @@ def credits_image(scenes: dict, kind: str) -> Image.Image:
     return im
 
 
+def prepare_title_and_credits(scenes: dict, use_3d_studio: bool,
+                              opening: Path, credits: Path) -> None:
+    """Create flat cards only for the 2D fallback; preserve Blender renders."""
+    if use_3d_studio:
+        return
+    credits_image(scenes, 'opening').save(opening)
+    credits_image(scenes, 'credits').save(credits)
+
+
 def write_srt(rows: list[dict], offset: float, path: Path) -> int:
     result = []
     index = 1
@@ -450,7 +459,9 @@ def render(export: Path, fps: int, keep_frames: bool = True, use_3d_studio: bool
     sequence: list[tuple[str, float]] = []
     opening = title_image
     credits = credit_image
-    credits_image(scenes, 'opening').save(opening)
+    # Blender already rendered these two images in the same 3D studio. Do not
+    # replace them with flat editorial cards during the video assembly step.
+    prepare_title_and_credits(scenes, use_3d_studio, opening, credits)
     sequence.append((str(opening), 5.0))
     quantized, cut_errors = quantized_durations([float(row['duration']) for row in rows], fps)
     for i, entry in enumerate(scenes['entries']):
@@ -459,7 +470,6 @@ def render(export: Path, fps: int, keep_frames: bool = True, use_3d_studio: bool
             scene(entry, i, len(scenes['entries']), cue_map).save(source, optimize=True)
         sequence.append((str(source), quantized[i]))
     version_path.write_text(VISUAL_VERSION + '\n')
-    credits_image(scenes, 'credits').save(credits)
     sequence.append((str(credits), 8.0))
     # The final repeated still supplies a timestamp anchor to FFmpeg's concat
     # demuxer; cap the stream at the intended title + narration + credits time.
@@ -467,9 +477,19 @@ def render(export: Path, fps: int, keep_frames: bool = True, use_3d_studio: bool
                            + f"file '{sequence[-1][0]}'\n", encoding='utf-8')
     subtitle_count = write_srt(rows, 5.0, srt_path)
     target_duration = 5.0 + float(metrics['audio_seconds']) + 8.0
-    run([ffmpeg, '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', str(concat_path),
-         '-r', str(fps), '-fps_mode', 'cfr', '-c:v', 'libx264', '-preset', 'fast', '-crf', '22',
-         '-pix_fmt', 'yuv420p', '-an', '-t', f'{target_duration:.6f}', str(export / 'documentaire-images.mp4')])
+    command = [ffmpeg, '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', str(concat_path),
+         '-r', str(fps), '-fps_mode', 'cfr']
+    if use_3d_studio:
+        # Add a restrained, continuous camera drift across the still-backed 3D
+        # studio sequence. This keeps the move smooth across narration cuts.
+        command += ['-vf',
+                    "fps=25,zoompan=z='min(1+on*0.0000006,1.035)':"
+                    "x='iw/2-(iw/zoom/2)+4*sin(on/8000)':"
+                    "y='ih/2-(ih/zoom/2)+3*sin(on/11000)':"
+                    'd=1:s=1920x1080:fps=25']
+    command += ['-c:v', 'libx264', '-preset', 'fast', '-crf', '22',
+         '-pix_fmt', 'yuv420p', '-an', '-t', f'{target_duration:.6f}', str(export / 'documentaire-images.mp4')]
+    run(command)
     images_video = export / 'documentaire-images.mp4'
     narration = export / 'narration.flac'
     run([ffmpeg, '-y', '-v', 'error', '-i', str(images_video), '-i', str(narration), '-i', str(srt_path),
