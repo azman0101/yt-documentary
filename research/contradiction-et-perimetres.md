@@ -46,3 +46,16 @@ La même discipline vaut pour les chiffres du 27 août d'Anthropic : **2 326 mes
 ### Conséquence de montage
 
 Montrer les organisations sur des lignes de source distinctes avec les flèches de partage nommées; distinguer les observations propres des informations reçues. Pour les nombres, afficher source, période, unité et niveau de vérification. La fiche de reprise conserve les définitions à vérifier avant de condenser ces données dans un seul graphique.
+
+
+### Prime de parrainage : condition et unité à conserver
+
+Les descriptions publiques ne sont pas strictement identiques :
+
+- Anthropic rapporte une promesse de **1 000 USD** et reproduit le script du bot : le filleul doit arriver en Russie **et signer le contrat**. Son rapport indique que les sommes promises aux recrues sont conditionnées à l'arrivée, mais ne confirme pas que la prime de parrainage a été versée.
+- INPACT décrit **1 000 USDT** par personne qui atteint la Russie via un lien d'affiliation. L'article rapporte ses propres essais de l'application, mais Anthropic indique lui avoir transmis des détails sur l'opération; il ne s'agit donc pas d'une confirmation entièrement indépendante de la description d'Anthropic.
+- Le rapport OpenAI consulté ne donne pas de montant pour ce mécanisme de parrainage. Il n'ajoute pas une troisième confirmation.
+
+Ces pages semblent décrire le même programme d'ambassadeur OneClickVisa, mais elles ne permettent pas d'harmoniser la monnaie ni la condition exacte. Conserver les attributions et les deux formulations; ne pas transformer 1 000 USD et 1 000 USDT en une seule preuve. Aucun versement effectif n'est établi par ces publications.
+
+Sources : [Anthropic, « The operation's payment flows », notamment le script cité](https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia); [INPACT, section sur le programme d'ambassadeur](https://alleyesonwagner.org/2026/12/15/stalking-you-to-death/); [OpenAI, rapport de l'opération](https://oai.link/disrupting-deceptive-war-recruitment-russia).
