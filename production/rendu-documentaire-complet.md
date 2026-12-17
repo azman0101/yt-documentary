@@ -1,0 +1,19 @@
+# Rendu audiovisuel complet
+
+Le storyboard complet est converti en un master vidéo local à partir des 101 segments narrés, du manifeste Whisper et des scènes éditoriales de chapitre. Le rendu crée des panneaux d'enquête originaux, un titre de cinq secondes, un générique de huit secondes, 570 sous-titres français et une piste de narration AAC. Les masters WAV et FLAC sans perte restent disponibles à côté de la vidéo.
+
+Les compositions différencient téléphone, documents, réseau, chronologie et limites. Les interfaces simulées portent « Reconstitution » ; les autres infographies portent « Schéma original ». Les sources affichées dans un plan sont des références de chapitre, et les attributions précises restent dans le conducteur et les sous-titres. Aucun média n'est présenté comme une pièce authentique.
+
+```sh
+uv run python scripts/build_documentary_storyboard.py
+"/Applications/Blender.app/Contents/MacOS/Blender" --background --python scripts/render_documentary_3d.py -- --export-dir exports/documentaire-complet
+uv run python scripts/render_documentary.py --3d-studio
+```
+
+Le renderer Blender place les panneaux de preuve sur un moniteur physique dans un studio sombre, avec des objets d'enquête abstraits propres au chapitre et un léger déplacement d'axe entre les segments. Pour un parcours sans GPU ou sans Blender, `uv run python scripts/render_documentary.py` génère les infographies originales en plein cadre.
+
+Les sorties sont dans `exports/documentaire-complet/` : `documentaire-complet.mp4`, `documentaire.srt`, `render-report.json`, `ffprobe-documentaire.json`, `documentaire-complet.sha256`, les 101 images sous `visuals/` et `contact-sheet-chapters.jpg`. Les exports sont locaux et ignorés par Git.
+
+Le rendu vérifie le reçu d'intégrité de la narration, les 101 fichiers audio, la complétude du manifeste, la cohérence du conducteur, les dimensions 1920 × 1080, 25 i/s, les pistes H.264/AAC/mov_text, la durée, la sonie intégrée et le true peak AAC. La dernière mesure s'effectue après compression : la cible est −16 LUFS ±1 et au plus −1,5 dBTP.
+
+Le rapport maintient l'écoute humaine, l'appréciation visuelle et la revue éditoriale en attente. Le rendu et les vérifications automatiques ne remplacent pas ces validations perceptuelles. Ce master de travail n'est pas publié.
