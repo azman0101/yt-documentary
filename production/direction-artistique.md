@@ -1,6 +1,6 @@
 # Direction artistique du pilote et du film
 
-Référence de production fournie par l'utilisateur le 17 décembre 2026. Elle définit la cible ; le prototype actuel à cartes 2D ne satisfait pas encore cette direction. Le nouveau texte du pilote et le protocole de voix de l'autre agent sont conservés.
+Référence de production fournie par l'utilisateur le 17 décembre 2026. Le pilote révisé est maintenant intégré à un studio 3D Workbench stylisé ; la cible d'animation réaliste et les scènes de preuve spécifiques restent à développer. Le nouveau texte du pilote et le protocole de voix sont conservés.
 
 ## Intention
 
@@ -35,8 +35,8 @@ Nappe discrète et effets originaux légers : clavier feutré, horodatage, impul
 
 1. Vérifier les nouvelles formulations éditoriales et leur attribution avant la nouvelle synthèse. Conserver l'ancienne narration avec son empreinte et son statut de prototype antérieur.
 2. Produire un essai court de voix sur l'extrait commun. Conserver les mesures et l'écoute comme deux validations distinctes, sans inventer de jugement perceptuel. Les moteurs payants restent soumis au budget autorisé.
-3. Fabriquer une séquence 3D d'ouverture : téléphone, solde, cadenas, recul lent et réserve sur les fonds. Vérifier lisibilité, éclairage, continuité et coût de rendu avant de décliner tout le pilote. Blender n'est pas détecté dans le PATH du clone de production lors de la reprise ; le moteur de rendu reste à installer ou à sélectionner.
+3. Étendre la scène Workbench vers des objets et mouvements propres aux chapitres : documents, interface de voyage, graphes de réseau et chronologie. Maintenir les frontières entre pièces originales, illustrations et reconstitutions.
 4. Synchroniser les apparitions à la narration retenue ; vérifier les coupes, les sous-titres, les sources et les mentions de reconstitution sur les fichiers exportés, puis contrôler le son après compression.
-5. Livrer le pilote comme validé uniquement lorsque le nouveau texte, la voix, les images et le manifeste correspondent. Les tests de code, l'ancien MP4 et cette spécification ne valent pas validation du résultat final.
+5. Le pilote révisé est généré et synchronisé, mais sa voix et son esthétique restent en attente d'une écoute et d'une appréciation humaine. Les tests de code, les alertes nulles, les métriques et ce rendu ne valent pas validation perceptuelle.
 
 Aucune publication, sollicitation de tiers ou dépense supplémentaire n'est impliquée par ce document.

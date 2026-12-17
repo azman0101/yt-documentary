@@ -43,9 +43,9 @@ Exporter `ab-results.json`, puis `python ab_test.py score ab-results.json`. Le t
 
 1. Écarter toute piste classée dernière pour accent ou coupures.
 2. Parmi les autres, prendre la meilleure moyenne sur prosodie et naturel, pas sur le total.
-3. Refaire un second essai de la voix retenue sur la fin du pilote (paragraphes 6 à 8) avant de lancer 38 minutes.
+3. Refaire un second essai de la voix retenue sur la fin du pilote (paragraphes 6 à 8) avant de lancer la narration complète de 33 min 30 s.
 4. Coût et durée de génération ne départagent que deux pistes à égalité.
 
 ## État
 
-Le script, la page aveugle et le calcul des scores sont testés sur des signaux synthétiques (trois sinusoïdes de niveaux différents : normalisation à −16 LUFS à 0,7 dB près, détection d'une pause intérieure). Aucun moteur de synthèse n'a été appelé et aucune voix n'a été écoutée : cet environnement n'a ni le modèle MLX, ni accès à Google ou ElevenLabs.
+Le script, la page aveugle et le calcul des scores sont testés sur des signaux synthétiques (trois sinusoïdes de niveaux différents : normalisation à −16 LUFS à 0,7 dB près, détection d'une pause intérieure). Aucun moteur n'a été appelé pour produire les pistes A/B/C et aucune voix n'a été écoutée dans ce protocole. La synthèse Qwen3-TTS du pilote et du texte complet est documentée séparément ; l'accès à Google ou ElevenLabs n'a pas été utilisé.

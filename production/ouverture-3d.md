@@ -20,7 +20,7 @@ Sans `OPENING_PREVIEW=0`, le script rend une image de contrôle à `exports/open
 
 ## Extension 3D synchronisée sur tout le pilote
 
-`scripts/render_pilot_3d.py` reprend chaque infographie et sa durée depuis `exports/manifest.json`, la place sur un écran matériel dans un studio sombre, puis anime un travelling très lent. La séquence suit les durées des 19 segments et du générique ; elle ne remplace donc pas une image au hasard pendant une phrase.
+`scripts/render_pilot_3d.py` reprend chaque infographie et sa durée depuis `exports/manifest.json`, la place sur un écran matériel dans un studio sombre, puis anime un travelling très lent. Le rendu révisé suit les 23 segments du pilote et le générique de quatre secondes : 2 661 images à 25 i/s, soit 106,44 secondes.
 
 La première image est construite comme un écran d'enquête, avec dossiers physiques latéraux, socle, matériaux anthracite, liserés bleu froid et accents ambre. Les illustrations dessinées pour l'enquête restent présentées comme reconstitutions. Ce traitement apporte une scène 3D cohérente au pilote, mais les informations détaillées demeurent sur un écran plat et le rendu Workbench reste stylisé : ce n'est pas encore une animation 3D photoréaliste avec des objets indépendants pour chaque preuve.
 
@@ -37,9 +37,9 @@ Le contournement GPU est requis sur l'installation macOS testée. Blender peut �
 ```sh
 ffmpeg -i exports/pilot-3d-full.mp4 -i exports/narration.wav \
   -i exports/pilote.srt -map 0:v -map 1:a -map 2:s \
-  -af 'volume=-0.5dB,apad=pad_dur=4' -t 101.24 \
+  -af 'volume=-0.5dB,apad=pad_dur=4' -t 106.44 \
   -c:v copy -c:a aac -b:a 192k -c:s mov_text \
   -metadata:s:s:0 language=fra -movflags +faststart exports/pilote-3d.mp4
 ```
 
-Le rendu local vérifié est en 1920 × 1080, 25 i/s, 101,24 s avec H.264, AAC et sous-titres mov_text. Mesure après encodage : −16,74 LUFS, −1,84 dBTP, LRA 4,30 LU. La transcription Whisper ne signale plus d'alerte ; cela ne valide pas la prosodie ni l'écoute humaine.
+Le rendu local `exports/pilote-3d.mp4` est en 1920 × 1080, 25 i/s, 106,44 s avec H.264, AAC et sous-titres mov_text. Mesure après encodage : −16,76 LUFS, −1,72 dBTP, LRA 4,10 LU. Les alertes automatiques générales sont nulles ; Whisper rend « Skala » comme « Scala » et « Reuters » comme « Roytez » dans les transcriptions de segments. Cela ne permet pas de trancher la prononciation. Le carton de fin liste Anthropic, OpenAI, INPACT et Reuters. Aucune écoute humaine ni validation esthétique n'est revendiquée.

@@ -5,6 +5,7 @@ import html
 import json
 import re
 import subprocess
+import textwrap
 import time
 import unicodedata
 from pathlib import Path
@@ -60,10 +61,29 @@ def normalize(text, rules):
         text = updated
     return text, changes
 
+def subtitle_units(sentence, width=42, max_lines=2):
+    words = sentence.split()
+    result = []
+    while words:
+        part = []
+        while words:
+            candidate = ' '.join((*part, words[0]))
+            if len(textwrap.wrap(candidate,width=width,break_long_words=False,break_on_hyphens=False)) > max_lines:
+                break
+            part.append(words.pop(0))
+        if not part:
+            raise ValueError(f'Mot trop long pour un sous-titre : {words[0]}')
+        result.append(' '.join(part))
+    return result
+
 def segments(text, mode='sentence'):
     if mode == 'paragraph':
         return [s.strip() for s in text.split('\n\n') if s.strip()]
-    return [s.strip() for s in re.split(r'(?<=[.!?])\s+', text.strip()) if s.strip()]
+    sentences = [s.strip() for s in re.split(r'(?<=[.!?])\s+', text.strip()) if s.strip()]
+    result = []
+    for sentence in sentences:
+        result.extend(subtitle_units(sentence))
+    return result
 
 def canonical(text):
     text = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', text)

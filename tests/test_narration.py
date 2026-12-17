@@ -2,7 +2,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from narration import extract, extract_voiceover, extract_documentary, normalize, segments, digest, scores
+from narration import extract, extract_voiceover, extract_documentary, normalize, segments, digest, scores, subtitle_units
 
 class NarrationTests(unittest.TestCase):
     def test_extract_excludes_instructions(self):
@@ -21,6 +21,12 @@ class NarrationTests(unittest.TestCase):
         old=[digest({'text':x,'seed':42}) for x in segments('Bonjour. Au revoir.')]
         new=[digest({'text':x,'seed':42}) for x in segments('Salut. Au revoir.')]
         self.assertNotEqual(old[0],new[0]); self.assertEqual(old[1],new[1])
+    def test_long_sentences_split_into_subtitle_sized_units(self):
+        text='Cette phrase longue dépasse la limite de lecture, puis la suite reste distincte et lisible sur deux lignes.'
+        parts=segments(text)
+        self.assertGreater(len(parts),1)
+        self.assertTrue(all(len(subtitle_units(part))==1 for part in parts))
+        self.assertEqual(' '.join(parts),text)
     def test_qa_detects_omission(self):
         self.assertEqual(scores('Un mot.','un mot')['wer'],0)
         self.assertEqual(scores('un deux trois','un trois')['wer'],1/3)

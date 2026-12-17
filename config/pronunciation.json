@@ -2,6 +2,8 @@
   "rules": [
     {"term":"OneClickVisa","replacement":"One Click Visa","enabled":false,"note":"Hypothèse à comparer à l'écoute"},
     {"term":"INPACT","replacement":"Impact","enabled":false,"note":"Hypothèse à valider"},
-    {"term":"Anthropic","replacement":"Anthropic","enabled":false,"note":"Vérifier la prononciation"}
+    {"term":"Anthropic","replacement":"Anthropic","enabled":false,"note":"Vérifier la prononciation"},
+    {"term":"Skala","replacement":"Skala","enabled":false,"note":"Nom propre ; transcription Whisper ambiguë avec Scala, écoute humaine requise"},
+    {"term":"Reuters","replacement":"Reuters","enabled":false,"note":"Nom propre ; transcription Whisper ambiguë avec Roytez, écoute humaine requise"}
   ]
 }

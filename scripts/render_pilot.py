@@ -17,6 +17,28 @@ def font(n,bold=False):
     return ImageFont.truetype(path,n)
 def stamp(t):
     ms=round(t*1000); return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}'
+def caption(text):
+    lines=textwrap.wrap(text,width=42,break_long_words=False,break_on_hyphens=False)
+    if len(lines)>2:
+        raise SystemExit(f'Sous-titre de plus de deux lignes après découpage : {text}')
+    return '\n'.join(lines)
+def source_for(text):
+    low=text.lower()
+    if 'reuters' in low:
+        return 'Démenti de Skala rapporté par Reuters'
+    if 'skala' in low:
+        return 'Attribution : Anthropic / OpenAI • périmètres distincts'
+    if 'source principale' in low or 'partie concernée' in low:
+        return 'Transparence : Anthropic, source principale et partie concernée'
+    if any(term in low for term in ('13 507','treize mille','cadenas','solde','oneclickvisa','écran','application')):
+        return 'Sources : Anthropic / INPACT • 15 décembre 2026'
+    if any(term in low for term in ('publicité','contacts','passeports','robot','recruteur')):
+        return 'Source : Anthropic • rapport du 15 décembre 2026'
+    if any(term in low for term in ('annonces','combats','prime','armée russe')):
+        return 'Source : Anthropic • annonces et modèles financiers'
+    if any(term in low for term in ('claude','anthropic')):
+        return 'Source : Anthropic • usage de Claude'
+    return 'Question de la rédaction • voir les références du dossier'
 def image_card(row, i, total):
     im=Image.new('RGB',(1920,1080),BG); d=ImageDraw.Draw(im)
     d.text((100,65),'LE PRIX D’UN DÉPART',font=font(30,True),fill=WHITE)
@@ -53,7 +75,7 @@ def image_card(row, i, total):
             d.text((1240,y-8),label,font=font(30,True),fill=WHITE)
     d.multiline_text((100,300),title,font=font(56,True),fill=WHITE,spacing=18)
     d.text((100,610),'QUE POUVAIT-ON VÉRIFIER\nAVANT DE PARTIR ?',font=font(31),fill=ORANGE,spacing=10)
-    source='Sources A / I • Anthropic et INPACT • 15 décembre 2026'
+    source=source_for(text)
     d.text((100,785),source,font=font(25),fill=MUTED)
     d.rectangle((0,850,1920,1080),fill='#08101d')
     lines=textwrap.wrap(text, width=88)
@@ -105,11 +127,11 @@ def main():
             d=ImageDraw.Draw(im); d.rectangle((1250,50,1900,115),fill=BG); d.text((1270,70),'MAQUETTE MUETTE • NON VALIDÉE',font=font(24),fill=ORANGE)
         im.save(frames/f'{i:02}.png')
         clips += [f"file 'frames/{i:02}.png'",f"duration {row['duration']:.6f}"]
-        srt += [str(i+1),f"{stamp(t)} --> {stamp(t+row['duration'])}",row['editorial'],'']
+        srt += [str(i+1),f"{stamp(t)} --> {stamp(t+row['duration'])}",caption(row['editorial']),'']
         t+=row['duration']
     credits=Image.new('RGB',(1920,1080),BG); d=ImageDraw.Draw(credits)
     d.text((100,180),'LE PRIX D’UN DÉPART',font=font(70,True),fill=WHITE)
-    d.multiline_text((100,350),'Pilote de travail • Voix synthétique Qwen3-TTS\nGraphiques originaux • Reconstitution signalée\nSources : Anthropic / INPACT, 15 décembre 2026\nLes observations des plateformes restent attribuées.\nPièces originales et droits à vérifier avant diffusion.',font=font(36),fill=MUTED,spacing=24)
+    d.multiline_text((100,350),'Pilote de travail • Voix synthétique Qwen3-TTS\nGraphiques originaux • Reconstitution signalée\nSources : Anthropic • OpenAI • INPACT • Reuters\nLes observations des plateformes restent attribuées.\nPièces originales et droits à vérifier avant diffusion.',font=font(36),fill=MUTED,spacing=24)
     if args.silent:
         d.rectangle((80,330,1850,420),fill=BG); d.text((100,350),'MAQUETTE MUETTE • Narration Qwen non générée',font=font(36),fill=ORANGE)
     credits.save(frames/'credits.png'); clips += ["file 'frames/credits.png'",'duration 4',"file 'frames/credits.png'"]
