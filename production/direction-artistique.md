@@ -40,3 +40,10 @@ Nappe discrète et effets originaux légers : clavier feutré, horodatage, impul
 5. Le pilote révisé est généré et synchronisé, mais sa voix et son esthétique restent en attente d'une écoute et d'une appréciation humaine. Les tests de code, les alertes nulles, les métriques et ce rendu ne valent pas validation perceptuelle.
 
 Aucune publication, sollicitation de tiers ou dépense supplémentaire n'est impliquée par ce document.
+
+
+## État visuel comparé à la cible — 17 décembre 2026
+
+Le film complet compte 101 cartes de preuve rendues dans le studio Blender EEVEE, avec objets 3D abstraits adaptés aux indices de scène. Le moniteur de studio reste toutefois le cadrage dominant : le montage ne démontre pas encore l’alternance attendue entre plans larges systémiques, vues en coupe et macros de détails probants. Les objets de premier plan et la caméra suivent un déplacement sinusoïdal lent; ce rail ne constitue pas encore un mouvement de caméra propre à chaque révélation. Le rendu animé en cours échantillonne à 2 i/s puis interpole à 5 i/s avant la livraison 25 i/s; les déformations possibles du texte fin doivent être vérifiées sur l’export final. Aucune revue visuelle humaine n’est acquise.
+
+La version 5 des cartes retire un polygone sombre qui créait un triangle intrusif en bas à gauche. Cette correction est locale jusqu’à l’assemblage et la vérification du nouveau master. Conserver cette réserve dans toute note d’état jusqu’à confirmation sur les images exportées.
