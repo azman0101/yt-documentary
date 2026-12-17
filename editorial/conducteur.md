@@ -18,7 +18,7 @@ Certaines annonces promettaient quinze mille dollars à l'arrivée, et un poste 
 
 Autre détail. Pour gérer tout cela, les organisateurs utilisaient Claude, l'assistant d'Anthropic. Nous le disons parce que cela fait de cette entreprise à la fois notre source principale, et une partie concernée.
 
-L'entreprise désignée, Skala, nie, auprès de Reuters, toute participation au recrutement.
+Skala, l'entreprise désignée par les enquêtes, nie toute participation au recrutement. Cette réponse a été rapportée par Reuters.
 
 Alors, avant de monter dans l'avion, que pouvait vérifier un candidat ?
 
