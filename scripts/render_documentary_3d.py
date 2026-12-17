@@ -7,6 +7,8 @@ from pathlib import Path
 
 import bpy
 from mathutils import Vector
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from visual_cues import FALLBACK_KIND, visual_kind
 
 
 def args():
@@ -69,22 +71,69 @@ def cylinder_between(name, a, b, radius, mat):
     return obj
 
 
-def chapter_props(chapter, mats):
+def chapter_props(chapter, kind, mats):
     blue, metal, amber, red, black = mats
     x, y, z = (4.7, -.2, -.1)
-    if chapter in (0, 4):
-        phone = cube('Physical smartphone reconstruction', (x, y, z), (.92, .16, 1.9), metal, .12)
-        face = cube('Phone glass (illustrative)', (x, y - .095, z), (.79, .025, 1.68), black, .07)
-        button = cube('Amber status light', (x, y - .12, z + .44), (.5, .012, .035), amber, .01)
+    if kind in ('phone', 'app'):
+        cube('Physical smartphone reconstruction', (x, y, z), (.92, .16, 1.9), metal, .12)
+        cube('Phone glass (illustrative)', (x, y - .095, z), (.79, .025, 1.68), black, .07)
+        cube('Amber status light', (x, y - .12, z + .44), (.5, .012, .035), amber, .01)
         return
-    if chapter in (1, 7):
-        for i in range(3):
-            card = cube(f'Floating evidence document {i + 1}',
-                        (x + (i - 1) * .32, y + i * .12, z + (i - 1) * .15),
+    if kind in ('records', 'documents', 'response'):
+        count = 1 if kind == 'response' else 3
+        for i in range(count):
+            offset = i - (count - 1) / 2
+            card = cube(f'Illustrative source document {i + 1}',
+                        (x + offset * .32, y + abs(offset) * .12, z + offset * .12),
                         (1.3, .11, 1.75), blue if i != 1 else amber, .025)
+            card.rotation_euler[1] = math.radians(offset * 7)
+        return
+    if kind == 'regional':
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=.82, location=(x, y, z))
+        globe = bpy.context.object
+        globe.name = 'Unlabelled regional context globe (no route or location)'
+        globe.data.materials.append(blue)
+        for offset in (-.42, 0, .42):
+            bpy.ops.mesh.primitive_torus_add(major_radius=.82, minor_radius=.012, major_segments=48,
+                                             minor_segments=8, location=(x, y, z))
+            ring = bpy.context.object
+            ring.name = 'Unlabelled globe latitude guide'
+            ring.rotation_euler[0] = math.pi / 2
+            ring.rotation_euler[1] = offset
+            ring.data.materials.append(metal)
+        return
+    if kind == 'funnel':
+        for i in range(5):
+            card = cube(f'Equal-sized distinct measurement {i + 1}',
+                        (x + (i - 2) * .34, y, z), (.26, .13, .72), amber if i == 0 else blue, .035)
+        return
+    if kind == 'sources':
+        for i, mat in enumerate((blue, amber, red)):
+            cube(f'Separate attribution card {i + 1}',
+                 (x + (i - 1) * .48, y, z), (.42, .12, 1.12), mat, .04)
+        return
+    if kind == 'flows':
+        for i, mat in enumerate((blue, amber, red)):
+            cube(f'Separate financial evidence column {i + 1}',
+                 (x + (i - 1) * .58, y, z), (.42, .2, .82), mat, .06)
+        return
+    if kind == 'timeline':
+        cylinder_between('Unlabelled timeline axis', (x - .72, y, z), (x + .72, y, z), .025, metal)
+        for i in range(4):
+            point = (x - .62 + i * .41, y, z)
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=.12, location=point)
+            marker = bpy.context.object
+            marker.name = f'Attributed timeline marker {i + 1}'
+            marker.data.materials.append(amber if i == 2 else blue)
+        return
+    if kind == 'media':
+        for i in range(3):
+            card = cube(f'Schematic unbranded media panel {i + 1}',
+                        (x + (i - 1) * .30, y + i * .10, z + (i - 1) * .15),
+                        (.72, .11, 1.30), blue if i != 1 else amber, .025)
             card.rotation_euler[1] = math.radians((i - 1) * 7)
         return
-    if chapter in (2, 3, 5, 6, 9):
+    if kind in ('recruitment', 'network'):
         nodes = [(x, y, z), (x - .68, y, z + .85), (x + .72, y, z + .7),
                  (x - .55, y, z - .82), (x + .67, y, z - .65)]
         for i, point in enumerate(nodes):
@@ -96,18 +145,19 @@ def chapter_props(chapter, mats):
             for other in nodes[:i]:
                 cylinder_between(f'Abstract relationship connector {i}', point, other, .035, metal)
         return
-    if chapter in (8,):
-        for i, mat in enumerate((blue, amber, metal)):
-            p = (x + (i - 1) * .9, y, z)
-            cube(f'Financial flow stage {i + 1}', p, (.66, .22, .82), mat, .08)
-        for i in (-1, 0):
-            cylinder_between('Flow between distinct financial stages',
-                             (x + i * .9 + .35, y, z), (x + (i + 1) * .9 - .35, y, z), .035, amber)
+    if kind == 'ai':
+        for i, mat in enumerate((blue, metal, amber, blue)):
+            cube(f'Attributed tool in workflow {i + 1}',
+                 (x + (i - 1.5) * .36, y, z), (.29, .16, .58), mat, .05)
+            if i < 3:
+                cylinder_between('Documented tool connection',
+                                 (x + (i - 1.5) * .36 + .16, y, z),
+                                 (x + (i - .5) * .36 - .16, y, z), .018, metal)
         return
-    if chapter in (10, 11):
+    if kind == 'limits':
         for i, mat in enumerate((blue, amber, red)):
             cube(('Established', 'Reported', 'Unknown')[i],
-                 (x + (i - 1) * .88, y, z), (.7, .15, 1.35), mat, .04)
+                 (x + (i - 1) * .55, y, z), (.42, .15, 1.12), mat, .04)
 
 
 def setup(export: Path, count: int):
@@ -194,11 +244,11 @@ def setup(export: Path, count: int):
     return scene, camera, image, tex, (blue, metal, amber, red, black)
 
 
-def render_card(export, source, destination, chapter, phase):
+def render_card(export, source, destination, chapter, phase, kind=None):
     scene, camera, image, tex, mats = setup(export, 1)
     if source.name != 'scene-001.png':
         tex.image = bpy.data.images.load(str(source), check_existing=False)
-    chapter_props(chapter, mats)
+    chapter_props(chapter, kind or FALLBACK_KIND.get(chapter, 'documents'), mats)
     camera.location.x = .18 * math.sin(phase * math.tau)
     camera.location.z = 1.05 + .1 * math.sin(phase * math.tau)
     camera.rotation_euler = (Vector((0, 0, -.1)) - camera.location).to_track_quat('-Z', 'Y').to_euler()
@@ -220,15 +270,17 @@ def main():
     # Render the title, chapter cards, and end credits in the same dark 3D studio.
     out.mkdir(parents=True, exist_ok=True)
     if start == 1:
-        render_card(export, export / 'visuel-titre.png', out / 'title.png', 0, 0)
+        render_card(export, export / 'visuel-titre.png', out / 'title.png', 0, 0, 'phone')
     for index in range(start, end + 1):
-        chapter = int(storyboard['entries'][index - 1]['chapter_number'])
+        entry = storyboard['entries'][index - 1]
+        chapter = int(entry['chapter_number'])
+        kind = visual_kind(chapter, entry.get('visual_cue', ''))
         render_card(export, export / 'visuals' / f'scene-{index:03}.png',
-                    out / f'scene-{index:03}.png', chapter, index / len(rows))
+                    out / f'scene-{index:03}.png', chapter, index / len(rows), kind)
         if a.preview:
             break
     if end == len(rows):
-        render_card(export, export / 'visuel-generique.png', out / 'credits.png', 11, 1)
+        render_card(export, export / 'visuel-generique.png', out / 'credits.png', 11, 1, 'sources')
     print(f'3D scènes rendues : {start}–{index} / {len(rows)}')
 
 
