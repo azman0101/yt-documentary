@@ -33,16 +33,16 @@ def run(command: list[str]) -> subprocess.CompletedProcess:
 def camera_move(camera, pivot, elapsed: float) -> None:
     """Continuous low-amplitude camera rail and prop parallax path."""
     camera.location = Vector((
-        .82 * math.sin(elapsed / 22.0),
-        -14.2 + .18 * math.sin(elapsed / 31.0),
-        1.05 + .30 * math.sin(elapsed / 24.0),
+        .36 * math.sin(elapsed / 22.0),
+        -14.2 + .12 * math.sin(elapsed / 31.0),
+        1.05 + .17 * math.sin(elapsed / 24.0),
     ))
-    look_at = Vector((.26 * math.sin(elapsed / 22.0), 0,
-                      -.1 + .08 * math.sin(elapsed / 24.0)))
+    look_at = Vector((.12 * math.sin(elapsed / 22.0), 0,
+                      -.1 + .05 * math.sin(elapsed / 24.0)))
     camera.rotation_euler = (look_at - camera.location).to_track_quat('-Z', 'Y').to_euler()
     if pivot:
-        pivot.location.x = 4.7 + .1 * math.sin(elapsed / 17.0)
-        pivot.rotation_euler.z = .065 * math.sin(elapsed / 14.0)
+        pivot.location.x = 4.7 + .075 * math.sin(elapsed / 17.0)
+        pivot.rotation_euler.z = .045 * math.sin(elapsed / 14.0)
 
 
 def attach_prop_pivot(objects):
@@ -123,7 +123,7 @@ def main() -> None:
              '-q:v', '2', '-frames:v', '1', str(title_jpeg)])
         sequence.append((title_jpeg, TITLE_SECONDS))
 
-    scene_start = 0.0
+    scene_start = sum(durations[:args.first - 1])
     rendered_frames = 0
     last_scene = min(len(entries), args.last or len(entries))
     for index in range(args.first, last_scene + 1):
