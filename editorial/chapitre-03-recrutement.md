@@ -16,6 +16,14 @@ Le lendemain, une page ReloCare critiquait OneClickVisa. Anthropic rattache les 
 
 Pour le vérifier à l'image, nous allons juxtaposer les éléments publiés : date, annonce, capture attribuée et interface. Les documents originaux de comptes privés ne sont pas à notre disposition. Nous ne fabriquerons donc ni profils, ni messages « authentiques », ni conversations attribuées à une personne.
 
+La séquence du bot permet de voir ce que recouvre le mot « contact ». Dans les scripts cités par Anthropic, un opérateur se présente sous un prénom et un titre de responsable. Le prénom peut changer. Le scénario propose ensuite une offre, puis demande le nom, le téléphone et l'adresse électronique avant de transmettre les coordonnées du service.
+
+Certains scripts présentaient les quinze mille dollars comme un paiement déjà reçu par d'autres personnes. D'autres annonçaient un contrat d'un an avec les forces armées russes, tout en décrivant un travail non combattant. Ce sont des formulations rapportées dans les documents ; elles ne décrivent pas chaque annonce publiée ni chaque conversation.
+
+Après les coordonnées, le script demande une image du passeport. La demande est justifiée par les besoins du billet, de l'hôtel ou du contrat. À partir de là, l'application devient la prochaine étape. Le relevé du 27 août permet de suivre le passage entre les canaux, les dossiers, les passeports et les installations, mais il ne permet pas de savoir qui a réellement accepté de voyager.
+
+Les chiffres restent séparés à l'écran parce que le même identifiant peut apparaître dans plusieurs échanges, et parce que les sources ne publient pas la méthode complète de déduplication pour cette journée. Nous ne savons pas si les vingt-neuf dossiers correspondent à vingt-neuf personnes distinctes, ni si chaque passeport a été remis par une personne consentante.
+
 À ce stade, le schéma montre une collecte organisée. Il ne prouve ni le recrutement effectif de chaque contact, ni le contrôle juridique de chaque outil, ni le sort d'un individu donné.
 
 ## Images et son

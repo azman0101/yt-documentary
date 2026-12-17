@@ -12,6 +12,12 @@ Le tableau de bord affichait un solde verrouillé, une carte virtuelle et un por
 
 INPACT a aussi analysé la version 1.2.98 du logiciel. L'équipe rapporte que l'application pouvait lire des messages, des journaux d'appels et des contacts, activer le microphone ou les caméras, prendre des captures d'écran et transmettre la position. Anthropic dit avoir examiné une copie du fichier d'installation et décrit des capacités de suivi et d'accès à certaines données du téléphone.
 
+Dans son analyse, INPACT décrit une couche visible de portail de voyage et un système distant capable de recevoir des commandes. L'équipe indique que l'application enregistrait la position à intervalles réguliers, environ toutes les deux minutes, dans la version examinée. Les journalistes rapportent aussi des fonctions destinées à empêcher certaines tentatives de désinstallation.
+
+De son côté, Anthropic dit avoir analysé statiquement une copie de l'application. Son rapport compte trente-cinq commandes déclenchant vingt-six actions, parmi lesquelles consulter la position, les journaux d'appels et les SMS, voir les applications installées, prendre des photos et des captures d'écran, ou enregistrer du son. Le rapport décrit des capacités du programme ; il ne fournit pas un journal montrant lesquelles ont été appelées sur chaque appareil.
+
+Les deux équipes ont donc observé des pièces du même logiciel par des méthodes différentes. INPACT a installé une version sur un émulateur et a analysé son fonctionnement. Anthropic a examiné le code d'un fichier d'installation. Leurs rapports se recoupent sur plusieurs capacités, mais ils ne constituent pas une observation continue de chaque candidat.
+
 Une capacité dans le code n'est pas la preuve que chaque fonction a été activée contre chaque personne. Nous n'avons aucun téléphone de candidat à examiner. La démonstration montrera les permissions et les commandes documentées, avec les versions et les sources à l'écran ; elle ne simulera pas l'espionnage d'un utilisateur réel.
 
 L'application rassemble donc deux promesses : faciliter un voyage et gérer des démarches. Les analyses publiées décrivent aussi des capacités de collecte qui dépassent ce qu'un candidat pouvait comprendre à partir d'une simple offre d'emploi.
