@@ -1,4 +1,3 @@
-/Users/jboulanger/.rvm/scripts/rvm:29: operation not permitted: ps
 import sys
 import unittest
 from pathlib import Path
