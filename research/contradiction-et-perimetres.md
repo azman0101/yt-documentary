@@ -59,3 +59,16 @@ Les descriptions publiques ne sont pas strictement identiques :
 Ces pages semblent décrire le même programme d'ambassadeur OneClickVisa, mais elles ne permettent pas d'harmoniser la monnaie ni la condition exacte. Conserver les attributions et les deux formulations; ne pas transformer 1 000 USD et 1 000 USDT en une seule preuve. Aucun versement effectif n'est établi par ces publications.
 
 Sources : [Anthropic, « The operation's payment flows », notamment le script cité](https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia); [INPACT, section sur le programme d'ambassadeur](https://alleyesonwagner.org/2026/12/15/stalking-you-to-death/); [OpenAI, rapport de l'opération](https://oai.link/disrupting-deceptive-war-recruitment-russia).
+
+
+## Contrepartie affichée dans l’application — 17 décembre 2026
+
+INPACT rapporte s’être inscrit dans l’application OneClickVisa au moyen d’un émulateur Android. L’équipe dit avoir vu une douzaine d’accords, tous présentés comme conclus avec la société indonésienne PT Perdagangan Terbaik Indonesia, rédigés d’abord en indonésien puis traduits en anglais; elle précise que les documents bancaires étaient illisibles. INPACT dit ne pas avoir pu identifier le prestataire bancaire derrière la carte virtuelle.
+
+INPACT rapporte aussi avoir appelé le numéro inscrit sur ces contrats. Selon son article, la personne jointe a dit ne rien savoir de OneClickVisa, que sa société n’existait plus et qu’une personne usurpait son identité et celle de sa société. Ce récit est attribué à INPACT : notre rédaction n’a ni authentifié les contrats, ni vérifié l’existence juridique actuelle de la société, ni confirmé l’usurpation alléguée. Aucune coordonnée ni donnée personnelle n’est reproduite ici.
+
+Distinguer à l’écran trois niveaux : la marque de l’application OneClickVisa, la contrepartie inscrite aux accords telle que rapportée par INPACT, et les liens que les sources attribuent à Skala. Les publications accessibles ne suffisent pas à établir qui contrôlait effectivement ces accords, si la contrepartie y a consenti, ni qui fournissait les services bancaires. Ne pas présenter ces contrats comme conclus directement avec Skala et ne pas convertir le témoignage rapporté en fait établi.
+
+Cette enquête d’INPACT comprend des observations propres de l’application, mais Anthropic déclare lui avoir partagé des détails sur l’activité. Conserver cette dépendance dans la provenance et éviter de qualifier toutes les conclusions publiées ensuite de corroborations entièrement indépendantes.
+
+Sources : [INPACT, « Stalking you to death », sections sur l’application et la société](https://alleyesonwagner.org/2026/12/15/stalking-you-to-death/); [Anthropic, « Disrupting a deceptive recruitment operation », mise en contexte et partage avec INPACT](https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia).
