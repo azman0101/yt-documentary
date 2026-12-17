@@ -28,9 +28,9 @@ Alors, avant de monter dans l'avion, que pouvait vérifier un candidat ?
 | 02:00–05:30 | Que cherchent les familles ? Z, E09 | Une carte sobre situe le Zimbabwe. Prévoir un entretien consenti avec un journaliste local. À défaut, attribuer le contexte à CITE sans incarner une victime. |
 | 05:30–09:00 | Comment devient-on une fiche ? E01–03 | Faire apparaître le relevé du 27 août, puis retourner la page au 28. ReloCare critique l’ancienne marque. |
 | 09:00–14:00 | Que livre-t-on avec son passeport ? E04–05 | Deux couches graphiques séparent interface et permissions. Expliquer une seule fonction à la fois. |
-| 14:00–18:00 | Qui organise le travail ? E06, E12 | Frise de janvier à décembre. Domaine en janvier, enquête en février, immatriculation en juillet, annonces en août, détection en septembre. Montrer les limites des traces techniques. |
-| 18:00–22:00 | Qu’ont vu les plateformes ? E07 | Alterner paie, gestion de dossiers et refus rapportés. Dater les observations et rappeler les intérêts des éditeurs. |
-| 22:00–26:30 | Qui peut disposer de l’argent ? E08 | Trois colonnes distinguent promesse, budget interne et paiement vérifié. Laisser cette dernière explicitement inconnue. |
+| 14:00–18:00 | [Une infrastructure avant la société](chapitre-05-chronologie.md) · E06, E12 | Frise de janvier à décembre. Domaine en janvier, enquête en février, immatriculation en juillet, annonces en août, détection en septembre. Montrer les limites des traces techniques. |
+| 18:00–22:00 | [Qui est derrière le nom ?](chapitre-06-attribution.md) · E06, E07 | Alterner paie, gestion de dossiers et refus rapportés. Dater les observations et rappeler les intérêts des éditeurs. |
+| 22:00–26:30 | [Ce que l’IA fait et n’explique pas](chapitre-07-ia.md) · E07, E08 | Trois colonnes distinguent promesse, budget interne et paiement vérifié. Laisser cette dernière explicitement inconnue. |
 | 26:30–30:00 | Que sait-on après le départ ? E09 | Carte régionale sans itinéraires individuels. Quatre chiffres avec leurs qualificatifs. Couper la musique avant le dernier. |
 | 30:00–33:00 | Qui recommande l’agence ? E11 | Superposer les mises en page et comparer les signatures. Présenter l’hypothèse concurrente de reprise éditoriale. |
 | 33:00–36:00 | Qui décidait ? E10 | Séparer contacts, financement et commandement. Insérer les réponses obtenues et les limites d’authentification. |
