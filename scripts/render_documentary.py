@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_EXPORT = ROOT / 'exports' / 'documentaire-complet'
 W, H = 1920, 1080
 FPS = 25
-VISUAL_VERSION = '4'
+VISUAL_VERSION = '5'
 BG = '#0b111a'
 PANEL = '#111d2a'
 PANEL_2 = '#182637'
@@ -221,7 +221,6 @@ def background(chapter: int) -> Image.Image:
         d.line((x, 0, x, H), fill='#152330', width=1)
     for y in range(0, H, 64):
         d.line((0, y, W, y), fill='#152330', width=1)
-    d.polygon([(0, 760), (730, 640), (930, 1080), (0, 1080)], fill=(2, 8, 14, 85))
     d.line((80, 152, 1840, 152), fill=(230, 161, 74, 175), width=2)
     return im
 
