@@ -28,7 +28,11 @@ CREDITS_SECONDS = 8.0
 
 
 def run(command: list[str]) -> subprocess.CompletedProcess:
-    return subprocess.run(command, check=True, capture_output=True, text=True)
+    try:
+        return subprocess.run(command, check=True, capture_output=True, text=True)
+    except subprocess.CalledProcessError as error:
+        detail = (error.stderr or error.stdout or str(error))[-4000:]
+        raise SystemExit(f"Commande échouée ({error.returncode}) : {' '.join(command[:2])}\n{detail}") from error
 
 
 def camera_move(camera, pivot, elapsed: float) -> None:
@@ -134,6 +138,40 @@ def assemble_proxy(export: Path, proxy: Path, resolution: int, target: float,
     return receipt
 
 
+def assemble_existing_samples(export: Path, entries: list[dict], durations: list[float],
+                              resolution: int, sample_fps: int, keep_samples: bool) -> dict:
+    """Rebuild the proxy and motion master from a complete, verified sample set."""
+    studio = export / 'visuals-3d'
+    title = studio / 'motion-title.jpg'
+    credits = studio / 'motion-credits.jpg'
+    if not title.is_file() or not credits.is_file():
+        raise SystemExit('Rendus titre et générique absents; reprendre le rendu Blender complet.')
+    sequence: list[tuple[Path, float]] = [(title, TITLE_SECONDS)]
+    sample_frames = 0
+    samples_dir = export / 'motion-samples'
+    for index, (entry, duration) in enumerate(zip(entries, durations), start=1):
+        count = max(1, math.ceil(duration * sample_fps - 1e-9))
+        frame_dir = samples_dir / f'scene-{index:03}'
+        for sample in range(count):
+            frame = frame_dir / f'frame-{sample + 1:04}.jpg'
+            if not frame.is_file():
+                raise SystemExit(f'Échantillon animé manquant : {frame.name}; rendre au moins la scène {index}.')
+            local = min(sample / sample_fps, max(0.0, duration - .001))
+            interval = min(1.0 / sample_fps, duration - local)
+            sequence.append((frame, interval))
+            sample_frames += 1
+    sequence.append((credits, CREDITS_SECONDS))
+    concat = export / 'documentaire-motion-frames.txt'
+    concat.write_text(''.join(f"file '{path}'\nduration {duration:.9f}\n" for path, duration in sequence)
+                      + f"file '{sequence[-1][0]}'\n", encoding='utf-8')
+    proxy = export / 'documentaire-motion-proxy.mp4'
+    run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', str(concat),
+         '-fps_mode', 'vfr', '-c:v', 'libx264', '-preset', 'fast', '-crf', '19',
+         '-bf', '0', '-pix_fmt', 'yuv420p', '-an', str(proxy)])
+    target = TITLE_SECONDS + sum(durations) + CREDITS_SECONDS
+    return assemble_proxy(export, proxy, resolution, target, sample_frames, sample_fps, keep_samples)
+
+
 def main() -> None:
     tail = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
     parser = argparse.ArgumentParser(description=__doc__)
@@ -146,6 +184,8 @@ def main() -> None:
     parser.add_argument('--preview', action='store_true')
     parser.add_argument('--assemble-existing-proxy', action='store_true',
                         help='Assemble an existing complete proxy without repeating Blender samples.')
+    parser.add_argument('--assemble-existing-samples', action='store_true',
+                        help='Rebuild from complete scene samples; rerender any scenes changed by the current storyboard first.')
     args = parser.parse_args(tail)
     if args.sample_fps < 1 or args.sample_fps > FPS:
         raise SystemExit('sample-fps doit être compris entre 1 et 25.')
@@ -162,6 +202,8 @@ def main() -> None:
         raise SystemExit('Les durées du storyboard et du manifeste diffèrent.')
     target = TITLE_SECONDS + float(metrics['audio_seconds']) + CREDITS_SECONDS
     proxy = export / 'documentaire-motion-proxy.mp4'
+    if args.assemble_existing_proxy and args.assemble_existing_samples:
+        raise SystemExit('Choisir soit un proxy existant, soit les échantillons de scènes.')
     if args.assemble_existing_proxy:
         if not proxy.is_file():
             raise SystemExit(f'Proxy de mouvement introuvable : {proxy}')
@@ -169,6 +211,13 @@ def main() -> None:
         sample_frames = sum(1 for _ in samples_dir.glob('scene-*/frame-*.jpg'))
         receipt = assemble_proxy(export, proxy, args.resolution, target, sample_frames,
                                  args.sample_fps, args.keep_samples)
+        print(json.dumps(receipt, ensure_ascii=False, indent=2))
+        return
+    if args.assemble_existing_samples:
+        if args.preview or args.first != 1 or args.last is not None:
+            raise SystemExit('--assemble-existing-samples ne s’utilise pas avec preview/first/last.')
+        receipt = assemble_existing_samples(export, entries, durations, args.resolution,
+                                            args.sample_fps, args.keep_samples)
         print(json.dumps(receipt, ensure_ascii=False, indent=2))
         return
 
