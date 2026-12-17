@@ -226,8 +226,15 @@ def main():
         rows.append(selected)
         save(out/'manifest.json', rows); report(rows,out)
         print(json.dumps({'segment':idx+1,'duration':selected['duration'],'qa':selected['qa']['alerts']},ensure_ascii=False),flush=True)
+    audio_seconds=sum(r['duration'] for r in rows)
+    selected_generation_seconds=sum(r.get('generation_seconds',0) for r in rows)
+    peak_mlx_bytes=max((r.get('peak_mlx_bytes',0) for r in rows),default=0)
     save(out/'metrics.json', {'model':cfg,'download_seconds':download_seconds,'load_seconds':load_seconds,
-        'generation_seconds_this_run':generated_seconds,'audio_seconds':sum(r['duration'] for r in rows),
+        'generation_seconds_this_run':generated_seconds,
+        'generation_seconds_selected_segments':selected_generation_seconds,
+        'audio_seconds':audio_seconds,
+        'real_time_factor':selected_generation_seconds/max(audio_seconds,0.001),
+        'peak_mlx_bytes_max':peak_mlx_bytes,
         'cache_hits':hits,'segments':len(rows),'expected_segments':len(expected_units),
         'complete':len(rows)==len(expected_units),'cloud_cost':0,'electricity_cost':'not measured'})
     if any(r['qa']['alerts'] for r in rows):
