@@ -1,8 +1,10 @@
 {
-  "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit",
-  "revision": "41d3337e8b7f2843a75841595fc14e4b9a7a4b96",
-  "speaker": "Ryan",
-  "instruct": "Speak in French, calmly and clearly, as a documentary narrator. Natural pace, neutral tone.",
+  "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+  "revision": "f90d617701d9f7f4ca499291e0b57f2b3c2fd2ee",
+  "mode": "voice_design",
+  "language": "French",
+  "voice_label": "A",
+  "instruct": "Narrateur de documentaire. Voix masculine adulte, environ 40 à 55 ans, baryton naturel assez grave, chaleureux et clair. Français standard de France, sans accent anglais. Ton journalistique calme et assuré. Débit conversationnel soutenu, fluide, autour de 160 à 170 mots par minute. Les groupes de mots s’enchaînent naturellement; articulation nette; pauses brèves à la ponctuation. Pas d’emphase théâtrale, pas de ton professoral, pas de lenteur artificielle.",
   "seed": 42,
   "temperature": 0.7
 }

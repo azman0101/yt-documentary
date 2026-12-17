@@ -2,9 +2,22 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from narration import extract, extract_voiceover, extract_documentary, normalize, segments, digest, scores, subtitle_units
+from narration import extract, extract_voiceover, extract_documentary, normalize, segments, digest, scores, subtitle_units, generate_tts
+from unittest.mock import Mock
 
 class NarrationTests(unittest.TestCase):
+    def test_voice_design_config_uses_voice_design_api_without_speaker(self):
+        model=Mock()
+        expected=[object()]
+        model.generate_voice_design.return_value=iter(expected)
+        cfg={'mode':'voice_design','model':'mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit',
+             'language':'French','instruct':'Narrateur documentaire','temperature':0.7}
+        result=generate_tts(model,'Une phrase.',cfg,180)
+        self.assertEqual(result,expected)
+        model.generate_voice_design.assert_called_once_with(text='Une phrase.',language='French',
+            instruct='Narrateur documentaire',temperature=0.7,max_tokens=180)
+        model.generate_custom_voice.assert_not_called()
+
     def test_extract_excludes_instructions(self):
         self.assertEqual(extract('# Titre\n## Pilote • texte\n\nBonjour.\n\n## Montage\nNe pas lire.'),'Bonjour.\n')
         with self.assertRaises(ValueError): extract('Aucun pilote')

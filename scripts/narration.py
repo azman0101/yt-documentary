@@ -61,6 +61,20 @@ def normalize(text, rules):
         text = updated
     return text, changes
 
+def generate_tts(model, text, cfg, max_tokens):
+    """Dispatch to the API that matches the configured Qwen model family."""
+    mode = cfg.get('mode', 'voice_design' if 'VoiceDesign' in cfg.get('model', '') else 'custom_voice')
+    options = {'text': text, 'language': cfg.get('language', 'French'),
+               'instruct': cfg['instruct'], 'temperature': cfg['temperature'],
+               'max_tokens': max_tokens}
+    if mode == 'voice_design':
+        return list(model.generate_voice_design(**options))
+    if mode == 'custom_voice':
+        if not cfg.get('speaker'):
+            raise ValueError('Le mode custom_voice exige un speaker')
+        return list(model.generate_custom_voice(speaker=cfg['speaker'], **options))
+    raise ValueError(f'Mode de synthèse inconnu : {mode}')
+
 def subtitle_units(sentence, width=42, max_lines=2):
     words = sentence.split()
     result = []
@@ -143,16 +157,20 @@ def main():
     parser.add_argument('--retries', type=int, default=1)
     parser.add_argument('--qa-model', default='small')
     parser.add_argument('--full-documentary', action='store_true', help='Générer le texte complet dans exports/documentaire-complet, sans remplacer le pilote.')
+    parser.add_argument('--output-dir', type=Path, help='Dossier de sortie; disponible avec --full-documentary pour préserver un master existant.')
     args = parser.parse_args()
     if args.full_documentary:
         sections = extract_documentary()
         text = '\n\n'.join(body.strip() for _, body in sections).strip()+'\n'
-        out = ROOT/'exports/documentaire-complet'
+        out = args.output_dir or Path('exports/documentaire-complet')
+        out = out if out.is_absolute() else ROOT/out
         out.mkdir(parents=True, exist_ok=True)
         editorial_path = out/'documentaire.txt'
         digest_path = out/'documentaire.sha256'
         units = [(chapter, sentence) for chapter, body in sections for sentence in segments(body, args.mode)]
     else:
+        if args.output_dir:
+            parser.error('--output-dir exige --full-documentary')
         text = extract((ROOT/'editorial/conducteur.md').read_text())
         editorial_path = ROOT/'editorial/pilote.txt'
         digest_path = ROOT/'editorial/pilote.sha256'
@@ -200,8 +218,7 @@ def main():
             else:
                 mx.random.seed(params['seed'])
                 began = time.perf_counter()
-                results = list(model.generate_custom_voice(text=spoken, speaker=cfg['speaker'], language='French',
-                    instruct=cfg['instruct'], temperature=cfg['temperature'], max_tokens=cap))
+                results = generate_tts(model, spoken, cfg, cap)
                 mx.eval([r.audio for r in results])
                 elapsed = time.perf_counter()-began; generated_seconds += elapsed
                 sr = results[0].sample_rate
