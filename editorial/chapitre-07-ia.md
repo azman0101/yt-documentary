@@ -8,6 +8,10 @@ Le mot « intelligence artificielle » peut faire croire qu'un système a mené 
 
 Anthropic dit que Claude a servi de soutien technique et administratif. Les acteurs lui auraient demandé d'aider à construire et maintenir le CRM et l'application, de rédiger des scripts pour les recruteurs, de mettre en forme des rapports et de planifier des itinéraires. Anthropic rapporte également plusieurs refus, notamment face à des demandes de falsification de documents.
 
+Le CRM ne se contentait pas d'aligner des noms : le rapport décrit un suivi depuis la première publicité jusqu'au voyage et à l'engagement, avec des étiquettes de « préparation au voyage », par exemple la possession d'un passeport. Claude aurait aussi aidé à chercher des groupes WhatsApp, Facebook et Telegram à rejoindre dans les pays visés. Ces tâches étaient reliées à une équipe humaine qui publiait les annonces, reprenait les conversations et décidait de la suite.
+
+Anthropic cite quatre demandes refusées : falsifier un relevé bancaire zimbabwéen, copier un justificatif touristique russe, créer de fausses lettres de garantie et ajouter une référence militaire à du matériel promotionnel. Les refus renseignent sur des limites rencontrées dans les échanges observés ; ils ne démontrent ni que toutes les requêtes ont été refusées, ni que les mêmes tâches n'ont pas été réalisées autrement. Les documents attribuent aux personnes de l'opération les décisions et les contacts avec les candidats.
+
 OpenAI décrit plus de soixante services et outils utilisés à différentes étapes. La liste mêle messageries, tableurs, hébergement, paiements et modèles d'intelligence artificielle, dont plusieurs concurrents. OpenAI indique que son enquête a suivi un signalement d'Anthropic et que ses conclusions ont ensuite été partagées avec Anthropic et d'autres entreprises.
 
 Ces usages montrent comment des logiciels courants peuvent s'imbriquer dans un même dispositif. Ils ne mesurent pas l'effet propre de l'IA. Les opérateurs humains géraient les conversations et les recruteurs intervenaient pour convaincre les personnes de voyager.

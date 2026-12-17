@@ -12,6 +12,10 @@ Ces chiffres n'ont pas tous le même statut. Une entrée dans un fichier, un dos
 
 Le nombre d'arrivées n'est donc pas le nombre de contrats militaires. Et l'enregistrement d'une signature n'établit pas à lui seul les conditions de service ou l'affectation de la personne.
 
+Le voyage lui-même pouvait comporter plusieurs étapes. Anthropic rapporte que les documents de l'opération prévoyaient des itinéraires indirects et que des accompagnateurs se déplaçaient avec des recrues. Des trajets en bus au Zimbabwe et vers des pays voisins apparaissent dans certains dossiers ; plusieurs personnes auraient été empêchées de quitter Harare lorsque leurs motifs touristiques semblaient douteux. Un itinéraire mentionné reliait Nairobi à Moscou en passant par Kuala Lumpur.
+
+Ces exemples décrivent des pièces de voyage examinées, pas un trajet type applicable à tout le monde. Nous ne savons pas quel itinéraire a suivi chaque personne, ni ce qui lui a été expliqué avant le départ. La carte ne dessinera donc aucun parcours individuel comme s'il avait été reconstitué de bout en bout.
+
 Les données s'arrêtent à ce que les équipes ont pu observer. Nous ne savons pas ce qu'il est advenu des autres dossiers, si certaines personnes ont renoncé, ni si des mouvements n'ont pas été enregistrés.
 
 C'est aussi la limite de notre film. Nous ne suivons aucun candidat et ne tentons pas d'identifier une personne dans les traces publiées. Pour le Zimbabwe, CITE a documenté d'autres histoires de recrutement, de morts et de démarches familiales. Aucun élément ne relie ces personnes à la cohorte suivie par Anthropic.

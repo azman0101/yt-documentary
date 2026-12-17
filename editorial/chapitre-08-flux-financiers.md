@@ -14,6 +14,10 @@ Le troisième montant concerne la rémunération de l'organisation. Selon ces m�
 
 Les rapports décrivent les mécanismes et les sommes prévues. Ils ne prouvent pas que chaque paiement a eu lieu. Anthropic n'a pas déterminé qui déposait au départ l'argent affiché dans l'application. Les pièces ne permettent donc pas de calculer un bénéfice net ou de reconstituer un flux bancaire complet.
 
+Les mêmes documents décrivent une somme distincte de dix mille dollars pour le candidat, censée couvrir notamment l'assurance et le voyage, ainsi qu'une prime pour le responsable du recrutement. Ils évoquent aussi un paiement de cinq cent mille roubles par engagement réussi, transitant par une association de volontaires de défense. Les rapports nomment des sociétés intermédiaires et des canaux de paiement, mais Anthropic dit ne pas avoir pu confirmer les versements correspondants.
+
+Il faut également isoler les mille dollars promis pour chaque personne parrainée qui arriverait en Russie et signerait un contrat. Cette somme est un mécanisme d'affiliation annoncé dans l'application ; elle ne se confond ni avec la prime du candidat, ni avec les coûts imputés à l'organisation, ni avec un versement vérifié. Sur le graphique, ces flux resteront pointillés et attribués aux documents examinés par Anthropic.
+
 À l'écran, la colonne « paiement vérifié » reste vide. Ce vide ne signifie pas que personne n'a été payé. Il signifie que les éléments accessibles à notre enquête ne permettent pas de le dire.
 
 ## Images et son

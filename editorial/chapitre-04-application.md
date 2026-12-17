@@ -18,6 +18,10 @@ De son côté, Anthropic dit avoir analysé statiquement une copie de l'applicat
 
 Les deux équipes ont donc observé des pièces du même logiciel par des méthodes différentes. INPACT a installé une version sur un émulateur et a analysé son fonctionnement. Anthropic a examiné le code d'un fichier d'installation. Leurs rapports se recoupent sur plusieurs capacités, mais ils ne constituent pas une observation continue de chaque candidat.
 
+Lors de son installation de test, INPACT rapporte que Play Protect a bloqué l'application en invoquant l'accès à des données sensibles. Ce résultat décrit cette tentative sur l'émulateur ; il ne signifie pas que tous les téléphones l'auraient bloquée. La politique de confidentialité disait que les données ne seraient pas revendues, tout en prévoyant des partages avec des prestataires d'hébergement, de paiement, de communication, des centres de visa et des « organisations partenaires ». Ces partenaires n'étaient pas nommés et aucune limite géographique n'était précisée.
+
+Une politique décrit ce que l'éditeur dit pouvoir faire ; elle ne prouve pas qu'un transfert précis a eu lieu. De même, une permission affichée, une capacité repérée dans le code et une commande effectivement exécutée sur un appareil sont trois niveaux de preuve différents. Notre séquence doit les garder visibles au lieu de les fondre dans une seule animation de téléphone espionné.
+
 Une capacité dans le code n'est pas la preuve que chaque fonction a été activée contre chaque personne. Nous n'avons aucun téléphone de candidat à examiner. La démonstration montrera les permissions et les commandes documentées, avec les versions et les sources à l'écran ; elle ne simulera pas l'espionnage d'un utilisateur réel.
 
 L'application rassemble donc deux promesses : faciliter un voyage et gérer des démarches. Les analyses publiées décrivent aussi des capacités de collecte qui dépassent ce qu'un candidat pouvait comprendre à partir d'une simple offre d'emploi.
