@@ -18,6 +18,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from visual_cues import visual_kind
+from sound_design import create_sound_design
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_EXPORT = ROOT / 'exports' / 'documentaire-complet'
@@ -560,6 +561,7 @@ def render(export: Path, fps: int, keep_frames: bool = True, use_3d_studio: bool
                            + f"file '{sequence[-1][0]}'\n", encoding='utf-8')
     subtitle_count = write_srt(rows, 5.0, srt_path)
     target_duration = 5.0 + float(metrics['audio_seconds']) + 8.0
+    sound_report = create_sound_design(export)
     command = [ffmpeg, '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', str(concat_path),
          '-r', str(fps), '-fps_mode', 'cfr']
     if use_3d_studio:
@@ -575,9 +577,11 @@ def render(export: Path, fps: int, keep_frames: bool = True, use_3d_studio: bool
     run(command)
     images_video = export / 'documentaire-images.mp4'
     narration = export / 'narration.flac'
+    sound_stem = export / sound_report['file']
     run([ffmpeg, '-y', '-v', 'error', '-i', str(images_video), '-i', str(narration), '-i', str(srt_path),
-         '-map', '0:v:0', '-map', '1:a:0', '-map', '2:s:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
-         '-af', 'loudnorm=I=-16:TP=-1.8:LRA=7',
+         '-i', str(sound_stem), '-map', '0:v:0', '-map', '[a]', '-map', '2:s:0', '-c:v', 'copy',
+         '-filter_complex', "[1:a:0][3:a:0]amix=inputs=2:duration=first:weights='1 1':normalize=0,loudnorm=I=-16:TP=-1.8:LRA=7[a]",
+         '-c:a', 'aac', '-b:a', '192k',
          '-c:s', 'mov_text', '-metadata:s:s:0', 'language=fra', '-metadata', 'title=Le prix d’un départ',
          '-metadata', 'comment=Rendu de travail; narration synthétique; revues humaines en attente',
          '-movflags', '+faststart', str(video_path)])
@@ -609,6 +613,9 @@ def render(export: Path, fps: int, keep_frames: bool = True, use_3d_studio: bool
         'subtitle_codec': subtitles['codec_name'] if subtitles else None,
         'subtitle_language': subtitles.get('tags', {}).get('language') if subtitles else None,
         'subtitle_events': subtitle_count,
+        'sound_design_stem': sound_report['file'],
+        'sound_design_events': sound_report['event_count'],
+        'sound_design_provenance': sound_report['provenance'],
         'integrated_loudness_lufs': lufs,
         'true_peak_dbtp': peak_dbtp,
         'narration_seconds': float(metrics['audio_seconds']),
