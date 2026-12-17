@@ -37,9 +37,32 @@ class DocumentaryRendererTests(unittest.TestCase):
 
     def test_chapter_visuals_have_distinct_evidence_compositions(self):
         self.assertEqual(visual_kind(0, ''), 'phone')
-        self.assertEqual(visual_kind(4, ''), 'timeline')
-        self.assertEqual(visual_kind(6, ''), 'ai')
-        self.assertEqual(visual_kind(10, ''), 'limits')
+        self.assertEqual(visual_kind(2, ''), 'regional')
+        self.assertEqual(visual_kind(4, ''), 'app')
+        self.assertEqual(visual_kind(6, ''), 'sources')
+        self.assertEqual(visual_kind(10, ''), 'media')
+
+    def test_storyboard_cues_select_the_matching_evidence_composition(self):
+        examples = [
+            (0, 'Plan stable sur la réponse de Skala rapportée par Reuters ; sans effet accusatoire.', 'response'),
+            (2, 'Date du reportage CITE à l’écran ; nombres associés à « selon les autorités ».', 'timeline'),
+            (3, 'Afficher séparément les cinq unités : dépenses / contacts / dossiers / passeports / installations.', 'funnel'),
+            (6, 'Trois colonnes distinctes : évaluation Anthropic / observations OpenAI / réponse de Skala à Reuters.', 'sources'),
+            (7, 'Une chaîne d’outils où chaque nœud est nommé et attribué : CRM, messagerie, tableur, modèle.', 'ai'),
+            (8, 'Promesse au candidat / montants prévus / paiement confirmé par preuve bancaire.', 'flows'),
+            (8, 'Dernière colonne étiquetée « non établi dans les sources publiées », pas zéro.', 'flows'),
+            (9, 'Frise à quatre étapes avec dénominateurs et qualificatifs.', 'timeline'),
+            (10, 'Comparaison de titres, dates de création de domaines et modèles de pages.', 'media'),
+            (4, 'Carton constant « reconstitution » pour les interfaces créées pour le film.', 'app'),
+            (11, "Retour à l'application reconstituée, puis retrait progressif des couches d'attribution.", 'app'),
+            (11, 'Ressources d’aide seulement si elles sont vérifiées par pays et version datée.', 'sources'),
+            (2, 'Pas de photographie de victime sans vérification de contexte.', 'limits'),
+            (4, '2 · Permissions qui s’allument une à une, chacune avec attribution.', 'app'),
+            (1, '1 · Solde et cadenas redessinés ; reconstitution permanente.', 'phone'),
+        ]
+        for chapter, cue, expected in examples:
+            with self.subTest(chapter=chapter, cue=cue):
+                self.assertEqual(visual_kind(chapter, cue), expected)
 
     def test_timestamp_uses_srt_milliseconds(self):
         self.assertEqual(stamp(65.432), '00:01:05,432')

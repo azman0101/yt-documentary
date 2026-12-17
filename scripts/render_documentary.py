@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_EXPORT = ROOT / 'exports' / 'documentaire-complet'
 W, H = 1920, 1080
 FPS = 25
-VISUAL_VERSION = '3'
+VISUAL_VERSION = '4'
 BG = '#0b111a'
 PANEL = '#111d2a'
 PANEL_2 = '#182637'
@@ -252,10 +252,43 @@ def draw_phone(d: ImageDraw.ImageDraw, x: int, y: int, chapter: int, cue: str, e
 
 
 def visual_kind(chapter: int, text: str) -> str:
+    cue = re.sub(r'^\s*\d+\s*[·.)-]\s*', '', text.casefold().replace("'", '’'))
+    if any(word in cue for word in ('carte', 'repère géographique')) and any(word in cue for word in ('zimbabwe', 'russie')):
+        return 'regional'
+    if any(word in cue for word in ('téléphone', 'solde affiché', 'solde et cadenas')):
+        return 'phone'
+    if any(word in cue for word in ('application', 'permissions', 'interface', 'reconstitution')):
+        return 'app'
+    if any(word in cue for word in ('modèles de pages', 'captures publiées', 'fac-similés', 'comparaison de titres', 'faux articles')):
+        return 'media'
+    if any(word in cue for word in ('trois colonnes distinctes', 'évaluation anthropic', 'observations openai')):
+        return 'sources'
+    if any(word in cue for word in ('réponse de skala', 'démenti', 'réponse publiée')):
+        return 'response'
+    if any(word in cue for word in ('promesse au candidat', 'montants prévus', 'paiement confirmé', 'virement bancaire', 'flux financiers', 'prime', 'dernière colonne étiquetée', 'pas zéro')):
+        return 'flows'
+    if any(word in cue for word in ('chronologie', 'frise', 'dates', 'date d’enregistrement', 'date du reportage', 'échelle de temps', 'barre s’interrompt')):
+        return 'timeline'
+    if any(word in cue for word in ('funnel', 'pipeline', 'dossiers', 'passeports', 'contacts enregistrés', 'dénominateurs', 'cinq unités', 'installations séparés')):
+        return 'funnel'
+    if any(word in cue for word in ('canaux abstraits', 'convergent vers un registre')):
+        return 'network'
+    if any(word in cue for word in ('chaîne d’outils', 'modèle n’est jamais', 'crm, messagerie', 'tableur', 'intelligence artificielle')):
+        return 'ai'
+    if any(word in cue for word in ('inconnu', 'non établi', 'limite', 'réserve', 'aucune photographie', 'pas de photographie', 'pas de musique', 'sans musique', 'aucun visage')):
+        return 'limits'
+    if any(word in cue for word in ('documents', 'annonce', 'contrat', 'pièce', 'signature')):
+        return 'documents'
+    if any(word in cue for word in ('diagramme des acteurs', 'nœuds de graphe', 'graphe', 'liens sourcés', 'traits pleins', 'pointillés pour')):
+        return 'network'
+    if any(word in cue for word in ('relocare', 'oneclickvisa', 'fenêtres', 'interfaces', 'applications observées', 'publications')):
+        return 'media'
+    if any(word in cue for word in ('ressources d’aide', 'sources, dates', 'carton constant', 'dates et attributions', 'chiffres openai', 'chaque chiffre')):
+        return 'sources'
     return {
-        0: 'phone', 1: 'records', 2: 'recruitment', 3: 'app', 4: 'timeline',
-        5: 'network', 6: 'ai', 7: 'documents', 8: 'registry', 9: 'sources',
-        10: 'limits', 11: 'limits',
+        0: 'phone', 1: 'records', 2: 'regional', 3: 'recruitment', 4: 'app',
+        5: 'timeline', 6: 'sources', 7: 'ai', 8: 'flows', 9: 'timeline',
+        10: 'media', 11: 'limits',
     }.get(chapter, 'documents')
 
 
@@ -265,8 +298,83 @@ def draw_visual(d: ImageDraw.ImageDraw, chapter: int, kind: str, cue: str, text:
     d.rounded_rectangle((left, top, right, bottom), radius=22, fill=PANEL, outline='#415970', width=2)
     d.text((left + 34, top + 24), 'OBJET D’ENQUÊTE  /  SCHÉMA ORIGINAL', font=font(18, True), fill=AMBER)
     d.line((left + 30, top + 65, right - 30, top + 65), fill='#42546a', width=2)
-    if kind == 'phone':
+    if kind == 'regional':
+        d.rounded_rectangle((left + 70, top + 112, right - 70, bottom - 82), radius=20,
+                            fill='#142438', outline='#637d94', width=2)
+        cx, cy = left + 224, top + 308
+        d.ellipse((cx - 106, cy - 106, cx + 106, cy + 106), fill='#1d3043', outline=BLUE, width=3)
+        for offset in (-66, 0, 66):
+            d.ellipse((cx - 106 + offset, cy - 106, cx + 106 - offset, cy + 106), outline='#45627d', width=2)
+        d.arc((cx - 106, cy - 106, cx + 106, cy + 106), 205, 335, fill='#45627d', width=2)
+        d.text((left + 414, top + 224), 'ZIMBABWE', font=font(31, True), fill=WHITE)
+        d.text((left + 414, top + 279), 'CONTEXTE NATIONAL', font=font(18, True), fill=AMBER)
+        d.text((left + 414, top + 335), 'Aucun trajet individuel', font=font(17), fill=MUTED)
+        d.text((left + 414, top + 366), 'ni lieu familial indiqué', font=font(17), fill=MUTED)
+        d.text((left + 82, bottom - 50), 'REPÈRE GÉOGRAPHIQUE • SCHÉMA ORIGINAL, SANS LOCALISATION', font=font(14, True), fill=MUTED)
+    elif kind == 'funnel':
+        labels = ['DÉPENSES', 'CONTACTS', 'DOSSIERS', 'PASSEPORTS', 'INSTALLATIONS']
+        x0, width, gap = left + 34, 119, 18
+        for i, label in enumerate(labels):
+            x = x0 + i * (width + gap)
+            d.rounded_rectangle((x, top + 184, x + width, top + 365), radius=10,
+                                fill='#192b3d', outline=AMBER if i == 0 else BLUE, width=2)
+            d.text((x + width / 2, top + 241), 'MESURE', font=font(14, True), fill=AMBER if i == 0 else BLUE, anchor='mm')
+            d.text((x + width / 2, top + 300), label, font=font(11, True), fill=WHITE, anchor='mm')
+        d.text((left + 88, top + 434), 'UNITÉS DISTINCTES • SANS ORDRE NI TAUX COMMUN', font=font(15, True), fill=AMBER)
+    elif kind == 'flows':
+        labels = [('PROMESSE', 'Annonce ou interface'), ('PRÉVU', 'Documents rapportés'), ('CONFIRMÉ', 'Preuve de paiement')]
+        for i, (label, detail) in enumerate(labels):
+            x = left + 55 + i * 222
+            color = BLUE if i == 0 else (AMBER if i == 1 else RED)
+            d.rounded_rectangle((x, top + 180, x + 182, top + 386), radius=13,
+                                fill='#1a2c3e', outline=color, width=3)
+            d.text((x + 91, top + 224), label, font=font(18, True), fill=color, anchor='mm')
+            d.multiline_text((x + 91, top + 288), '\n'.join(textwrap.wrap(detail, width=19)),
+                             font=font(15, True), fill=WHITE, anchor='mm', align='center', spacing=5)
+            if i == 2:
+                d.text((x + 91, top + 348), 'NON ÉTABLI', font=font(15, True), fill=RED, anchor='mm')
+        for x in (left + 245, left + 467):
+            for dx in range(0, 38, 9):
+                d.line((x + dx, top + 283, x + dx + 5, top + 283), fill=AMBER, width=3)
+        d.text((left + 166, top + 444), 'FLÈCHES ATTRIBUÉES • AUCUN VIREMENT RECONSTITUÉ', font=font(15, True), fill=MUTED)
+    elif kind == 'media':
+        labels = ['SITE A', 'SITE B', 'SITE C']
+        for i, label in enumerate(labels):
+            x = left + 57 + i * 216
+            d.rounded_rectangle((x, top + 142, x + 174, top + 381), radius=12,
+                                fill='#152638', outline='#647d93', width=2)
+            d.rounded_rectangle((x + 11, top + 153, x + 163, top + 188), radius=5,
+                                fill='#22384d', outline=AMBER if i == 0 else BLUE, width=1)
+            d.text((x + 87, top + 171), label, font=font(14, True), fill=WHITE, anchor='mm')
+            for line, width in enumerate((119, 136, 103, 128, 84)):
+                d.line((x + 18, top + 220 + line * 24, x + 18 + width, top + 220 + line * 24),
+                       fill='#708397', width=2)
+        d.text((left + 93, top + 418), 'SCHÉMA ORIGINAL • PAS DES CAPTURES AUTHENTIQUES', font=font(14, True), fill=AMBER)
+        d.text((left + 117, top + 456), 'Liens attribués • audience réelle inconnue', font=font(16, True), fill=MUTED)
+    elif kind == 'response':
+        d.rounded_rectangle((left + 98, top + 132, right - 98, top + 417), radius=16,
+                            fill='#17283a', outline='#7792aa', width=2)
+        d.text((left + 363, top + 183), 'RÉPONSE PUBLIÉE', font=font(22, True), fill=BLUE, anchor='mm')
+        d.line((left + 160, top + 222, right - 160, top + 222), fill='#61788f', width=2)
+        d.text((left + 363, top + 276), 'Skala → Reuters', font=font(27, True), fill=WHITE, anchor='mm')
+        d.text((left + 363, top + 330), 'Déclaration attribuée à Reuters', font=font(18), fill=MUTED, anchor='mm')
+        d.text((left + 363, top + 372), 'Pas de réponse à notre rédaction', font=font(16, True), fill=AMBER, anchor='mm')
+    elif kind == 'phone':
         draw_phone(d, left + 150, top + 74, chapter, cue, {})
+    elif kind == 'app':
+        d.rounded_rectangle((left + 92, top + 111, right - 92, top + 414), radius=16,
+                            fill='#111a25', outline='#71879b', width=3)
+        d.text((left + 362, top + 150), 'ÉMULATEUR • SCHÉMA ORIGINAL',
+               font=font(18, True), fill=AMBER, anchor='mm')
+        for i, label in enumerate(('AUTORISATION', 'VERSION OBSERVÉE', 'SOURCE ATTRIBUÉE')):
+            y = top + 190 + i * 66
+            d.rounded_rectangle((left + 130, y, right - 130, y + 48), radius=8,
+                                fill='#192b3e', outline='#526d86', width=2)
+            d.text((left + 151, y + 24), label, font=font(15, True), fill=WHITE, anchor='lm')
+            d.ellipse((right - 177, y + 15, right - 153, y + 39),
+                      fill=AMBER if i == 0 else '#48657e')
+        d.text((left + 362, top + 447), 'DÉTAILS À L’ÉCRAN • AUCUNE DONNÉE PERSONNELLE',
+               font=font(14, True), fill=MUTED, anchor='mm')
     elif kind in {'records', 'documents'}:
         labels = ['ANNONCE RAPPORTÉE', 'CONTRAT / PIÈCE', 'REGISTRE PUBLIC'] if kind == 'documents' else ['ENREGISTREMENT', 'DÉPART', 'SUITE DOCUMENTÉE']
         for i, label in enumerate(labels):
@@ -280,7 +388,7 @@ def draw_visual(d: ImageDraw.ImageDraw, chapter: int, kind: str, cue: str, text:
                 width = 112 + ((line * 31 + i * 19) % 35)
                 d.line((x + 14, y + 100 + line * 28, x + 14 + width, y + 100 + line * 28), fill='#8090a1', width=2)
         d.text((left + 54, bottom - 57), 'PIÈCES ET ILLUSTRATIONS DISTINCTES', font=font(17, True), fill=MUTED)
-    elif kind in {'recruitment', 'app'}:
+    elif kind == 'recruitment':
         cx, cy = left + 362, top + 235
         nodes = [(cx, cy, 'ANNONCE'), (cx - 220, cy - 142, 'CONTACT'), (cx + 218, cy - 138, 'DOSSIER'),
                  (cx - 220, cy + 144, 'PASSEPORT'), (cx + 218, cy + 142, 'VOYAGE')]
@@ -290,9 +398,6 @@ def draw_visual(d: ImageDraw.ImageDraw, chapter: int, kind: str, cue: str, text:
             d.text((nx, ny), label, font=font(11, True), fill=WHITE, anchor='mm')
         d.ellipse((cx - 56, cy - 56, cx + 56, cy + 56), fill='#573d25', outline=AMBER, width=4)
         d.text((cx, cy), 'ANNONCE', font=font(13, True), fill=AMBER, anchor='mm')
-        if kind == 'app':
-            d.rounded_rectangle((left + 78, top + 507, right - 78, top + 550), radius=10, fill='#223449')
-            d.text((left + 97, top + 516), 'AUTORISATIONS  •  CONDITIONS  •  LIMITES', font=font(16, True), fill=MUTED)
     elif kind in {'timeline', 'registry'}:
         yy = top + 330
         d.line((left + 80, yy, right - 68, yy), fill='#7092b3', width=5)
@@ -306,7 +411,23 @@ def draw_visual(d: ImageDraw.ImageDraw, chapter: int, kind: str, cue: str, text:
             d.text((x + 13, yy - 100 if i % 2 == 0 else yy + 78), label,
                    font=font(15, True), fill=WHITE, anchor='mm')
         d.text((left + 78, top + 506), 'CHRONOLOGIE VISUELLE • CHAQUE DATE RESTE ATTRIBUÉE', font=font(16, True), fill=MUTED)
-    elif kind in {'network', 'ai', 'sources'}:
+    elif kind == 'sources':
+        cards = [
+            ('ÉVALUATION', 'ANTHROPIC', BLUE, 'Source concernée'),
+            ('OBSERVATIONS', 'OPENAI', AMBER, 'Enquête partagée'),
+            ('DÉMENTI', 'SKALA → REUTERS', RED, 'Réponse publiée'),
+        ]
+        for i, (heading, label, color, detail) in enumerate(cards):
+            x = left + 44 + i * 218
+            d.rounded_rectangle((x, top + 158, x + 197, top + 352), radius=13,
+                                fill='#192b3e', outline=color, width=3)
+            d.text((x + 98, top + 197), heading, font=font(14, True), fill=color, anchor='mm')
+            d.multiline_text((x + 98, top + 256), '\n'.join(textwrap.wrap(label, 18)),
+                             font=font(16, True), fill=WHITE, anchor='mm', align='center', spacing=5)
+            d.multiline_text((x + 98, top + 316), '\n'.join(textwrap.wrap(detail, 21)),
+                             font=font(12), fill=MUTED, anchor='mm', align='center', spacing=4)
+        d.text((left + 86, top + 422), 'PÉRIMÈTRES DISTINCTS • DÉPENDANCES EXPLICITES', font=font(15, True), fill=AMBER)
+    elif kind in {'network', 'ai'}:
         cx, cy = left + 362, top + 296
         nodes = [(cx, cy, 'RAPPORT'), (cx - 208, cy - 105, 'ACTEUR'), (cx + 210, cy - 105, 'PIÈCE'),
                  (cx - 208, cy + 105, 'PLATEFORME'), (cx + 210, cy + 105, 'RÉPONSE')]
@@ -346,9 +467,7 @@ def scene(entry: dict, index: int, total: int, cues_by_chapter: dict) -> Image.I
     d.text((91, 98), f"{chapter:02d}  /  {entry['chapter'].upper()}", font=font(20, True), fill=BLUE)
     d.text((1490, 65), 'FILM DE TRAVAIL  •  VOIX SYNTHÉTIQUE', font=font(17, True), fill=MUTED)
     cue = entry.get('visual_cue') or 'Schéma original ; consulter les réserves du chapitre.'
-    kind = visual_kind(chapter, entry.get('editorial', ''))
-    if cue.lower().startswith(('téléphone', 'retour au téléphone', 'application de voyage')):
-        kind = 'phone'
+    kind = visual_kind(chapter, cue)
     draw_visual(d, chapter, kind, cue, entry.get('editorial', ''))
     d.rounded_rectangle((82, 226, 978, 812), radius=18, fill='#111b27', outline='#2f4358', width=2)
     d.text((124, 267), 'PLAN', font=font(17, True), fill=AMBER)
@@ -356,8 +475,12 @@ def scene(entry: dict, index: int, total: int, cues_by_chapter: dict) -> Image.I
     d.multiline_text((124, 316), '\n'.join(wrapped[:7]), font=font(37, True), fill=WHITE, spacing=14)
     d.text((124, 596), 'RÉFÉRENCES DE CHAPITRE', font=font(16, True), fill=MUTED)
     refs = entry.get('chapter_sources', [])
-    ref_text = '  •  '.join(f"{s['id']}  {s['label']}" for s in refs) or 'Voir le dossier de sources du chapitre'
-    ref_lines = textwrap.wrap(ref_text, width=63)
+    short_labels = {
+        'A': 'Anthropic', 'M': 'Meta (via A)', 'O': 'OpenAI', 'I': 'INPACT / AW',
+        'Z': 'CITE Zimbabwe', 'D': 'audit local', 'Y': 'règle YARA', 'R': 'Reuters / Investing',
+    }
+    ref_text = '  •  '.join(f"{s['id']} {short_labels.get(s['id'], s['label'])}" for s in refs) or 'Voir le dossier de sources du chapitre'
+    ref_lines = textwrap.wrap(ref_text, width=76)
     d.multiline_text((124, 630), '\n'.join(ref_lines[:3]), font=font(16), fill='#cad4df', spacing=8)
     reserve = entry.get('editorial_reserve', '')
     if reserve:
