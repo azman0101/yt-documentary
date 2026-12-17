@@ -45,6 +45,14 @@ def source_ids(source_note):
     return found
 
 
+def timecode(seconds):
+    milliseconds = round(float(seconds) * 1000)
+    hours, remainder = divmod(milliseconds, 3_600_000)
+    minutes, remainder = divmod(remainder, 60_000)
+    whole_seconds, milliseconds = divmod(remainder, 1000)
+    return f'{hours:02}:{minutes:02}:{whole_seconds:02}.{milliseconds:03}'
+
+
 def section_lines(markdown, heading_names):
     lines = markdown.splitlines()
     start = None
@@ -170,7 +178,7 @@ def render_html(entries, total_seconds):
             for s in entry['chapter_sources']
         ) or '<li>Aucune référence reconnue automatiquement ; vérifier le chapitre.</li>'
         cards.append(f'''<article>
-<header><span>{entry['start'] / 60:06.2f}–{entry['end'] / 60:06.2f} min</span><h2>{html.escape(entry['chapter'])}</h2><small>Segment {entry['chapter_segment']} · {entry['duration']:.2f} s</small></header>
+<header><span>{timecode(entry['start'])}–{timecode(entry['end'])}</span><h2>{html.escape(entry['chapter'])}</h2><small>Segment {entry['chapter_segment']} · {entry['duration']:.2f} s</small></header>
 <audio controls preload="none" src="{html.escape(entry['audio'], quote=True)}"></audio>
 <blockquote>{html.escape(entry['editorial'])}</blockquote>
 <h3>Plan à fabriquer</h3><p>{html.escape(entry['visual_cue'])}</p>

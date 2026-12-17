@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from build_documentary_storyboard import (  # noqa: E402
-    SOURCE_INFO, build_entries, chapter_metadata, source_ids, visual_cues,
+    SOURCE_INFO, build_entries, chapter_metadata, source_ids, timecode, visual_cues,
 )
 
 
@@ -36,6 +36,11 @@ class StoryboardTests(unittest.TestCase):
         self.assertEqual(entries[1]['source_ids'], ['A'])
         self.assertEqual(entries[1]['audio_review'], 'pending')
         self.assertEqual(total, 5.5)
+
+    def test_timecodes_are_video_friendly_and_millisecond_precise(self):
+        self.assertEqual(timecode(0), '00:00:00.000')
+        self.assertEqual(timecode(65.432), '00:01:05.432')
+        self.assertEqual(timecode(2010.45725), '00:33:30.457')
 
     def test_repository_has_visual_and_source_notes_for_every_chapter(self):
         chapters = chapter_metadata()
