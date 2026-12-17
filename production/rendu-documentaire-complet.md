@@ -23,11 +23,13 @@ Le rapport maintient l'écoute humaine, l'appréciation visuelle et la revue éd
 
 ### Rendu animé avec caméra 3D continue
 
-Après le rendu des cartes 3D, `scripts/render_documentary_animation.py` génère un travelling continu depuis Blender. À 2 images d'échantillonnage par seconde, la caméra et le pivot des objets de premier plan suivent des courbes lentes en 3D; FFmpeg applique ensuite `minterpolate` avec compensation de mouvement et détection de changement de scène pour livrer 25 i/s. Les durées de chaque plan restent celles du manifeste et le nombre final d'images est quantifié à 25 i/s.
+Après le rendu des cartes 3D, `scripts/render_documentary_animation.py` génère un travelling continu depuis Blender. À 2 images d'échantillonnage par seconde, la caméra et le pivot des objets de premier plan suivent des courbes lentes en 3D. FFmpeg interpole avec compensation de mouvement et détection des changements de scène jusqu'à 5 images distinctes par seconde, puis livre une cadence constante de 25 i/s. Les durées de chaque plan restent celles du manifeste et le nombre final d'images est quantifié à 25 i/s. Les images répétées entre échantillons ne remplacent pas une revue visuelle des mouvements et des textes fins.
 
 ```sh
 "/Applications/Blender.app/Contents/MacOS/Blender" --background --python scripts/render_documentary_animation.py -- --export-dir exports/documentaire-complet
 uv run python scripts/render_documentary.py --3d-animation
+# Reuse a complete proxy without repeating Blender samples:
+"/Applications/Blender.app/Contents/MacOS/Blender" --background --python scripts/render_documentary_animation.py -- --export-dir exports/documentaire-complet --assemble-existing-proxy
 ```
 
 Le renderer conserve un proxy 2 i/s et un rapport d'animation. L'interpolation optique peut déformer brièvement les détails fins; vérifier les textes aux transitions et les coupes, puis garder la revue visuelle humaine à `pending` jusqu'au visionnage réel. La variante `--3d-studio` reste disponible en secours.
