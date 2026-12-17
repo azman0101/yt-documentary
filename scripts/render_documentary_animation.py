@@ -22,6 +22,7 @@ from render_documentary_3d import chapter_props, render_card, setup
 from visual_cues import visual_kind
 
 FPS = 25
+INTERPOLATED_FPS = 5
 TITLE_SECONDS = 5.0
 CREDITS_SECONDS = 8.0
 
@@ -85,6 +86,54 @@ def make_sample(scene, camera, pivot, elapsed: float, output: Path) -> None:
         result.buffers_free()
 
 
+def assemble_proxy(export: Path, proxy: Path, resolution: int, target: float,
+                   sample_frames: int, sample_fps: int, keep_samples: bool) -> dict:
+    output = export / 'documentaire-motion.mp4'
+    frame_count = round(target * FPS)
+    proxy_probe = json.loads(run(['ffprobe', '-v', 'error', '-show_format', '-show_streams',
+                                  '-of', 'json', str(proxy)]).stdout)
+    proxy_stream = next((stream for stream in proxy_probe['streams']
+                         if stream['codec_type'] == 'video'), None)
+    expected_size = (1920 * resolution // 100, 1080 * resolution // 100)
+    if (not proxy_stream
+            or (proxy_stream['width'], proxy_stream['height']) != expected_size
+            or abs(float(proxy_probe['format']['duration']) - target) > .1):
+        raise SystemExit('Le proxy doit être complet, à la résolution de livraison et aligné sur la durée du récit.')
+    run(['ffmpeg', '-y', '-v', 'error', '-i', str(proxy), '-vf',
+         f'setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=2,minterpolate=fps={INTERPOLATED_FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bilat:scd=fdiff:scd_threshold=7,fps={FPS}',
+         '-fps_mode', 'cfr', '-r', str(FPS), '-frames:v', str(frame_count),
+         '-c:v', 'libx264', '-preset', 'fast', '-crf', '20', '-pix_fmt', 'yuv420p', '-an', str(output)])
+    output_probe = json.loads(run(['ffprobe', '-v', 'error', '-show_format', '-show_streams',
+                                   '-of', 'json', str(output)]).stdout)
+    output_stream = next((stream for stream in output_probe['streams']
+                          if stream['codec_type'] == 'video'), None)
+    if (not output_stream
+            or (output_stream['width'], output_stream['height']) != expected_size
+            or output_stream['r_frame_rate'] != f'{FPS}/1'
+            or int(output_stream.get('nb_frames', 0)) != frame_count
+            or abs(float(output_probe['format']['duration']) - frame_count / FPS) > .04):
+        raise SystemExit('Le master animé doit passer les contrôles de taille, 25 i/s, nombre d’images et durée.')
+    receipt = {
+        'file': output.name,
+        'proxy_file': proxy.name,
+        'sample_frames': sample_frames,
+        'sample_fps': sample_fps,
+        'motion_interpolation_fps': INTERPOLATED_FPS,
+        'delivery_fps': FPS,
+        'motion': 'Blender camera rail and foreground prop pivot; 3D parallax',
+        'interpolation': 'FFmpeg minterpolate with motion compensation and scene-change detection at 5 fps, then constant-cadence 25 fps delivery',
+        'resolution': [1920 * resolution // 100, 1080 * resolution // 100],
+        'duration_seconds': target,
+        'frame_count': frame_count,
+        'human_visual_review': 'pending',
+    }
+    (export / 'documentaire-motion-report.json').write_text(
+        json.dumps(receipt, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    if not keep_samples:
+        shutil.rmtree(export / 'motion-samples', ignore_errors=True)
+    return receipt
+
+
 def main() -> None:
     tail = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
     parser = argparse.ArgumentParser(description=__doc__)
@@ -95,6 +144,8 @@ def main() -> None:
     parser.add_argument('--last', type=int)
     parser.add_argument('--keep-samples', action='store_true')
     parser.add_argument('--preview', action='store_true')
+    parser.add_argument('--assemble-existing-proxy', action='store_true',
+                        help='Assemble an existing complete proxy without repeating Blender samples.')
     args = parser.parse_args(tail)
     if args.sample_fps < 1 or args.sample_fps > FPS:
         raise SystemExit('sample-fps doit être compris entre 1 et 25.')
@@ -109,6 +160,17 @@ def main() -> None:
     if any(abs(float(entry['duration']) - duration) > .01
            for entry, duration in zip(entries, durations)):
         raise SystemExit('Les durées du storyboard et du manifeste diffèrent.')
+    target = TITLE_SECONDS + float(metrics['audio_seconds']) + CREDITS_SECONDS
+    proxy = export / 'documentaire-motion-proxy.mp4'
+    if args.assemble_existing_proxy:
+        if not proxy.is_file():
+            raise SystemExit(f'Proxy de mouvement introuvable : {proxy}')
+        samples_dir = export / 'motion-samples'
+        sample_frames = sum(1 for _ in samples_dir.glob('scene-*/frame-*.jpg'))
+        receipt = assemble_proxy(export, proxy, args.resolution, target, sample_frames,
+                                 args.sample_fps, args.keep_samples)
+        print(json.dumps(receipt, ensure_ascii=False, indent=2))
+        return
 
     out = export / 'motion-samples'
     out.mkdir(parents=True, exist_ok=True)
@@ -161,35 +223,11 @@ def main() -> None:
     concat = export / 'documentaire-motion-frames.txt'
     concat.write_text(''.join(f"file '{path}'\nduration {duration:.9f}\n" for path, duration in sequence)
                       + f"file '{sequence[-1][0]}'\n", encoding='utf-8')
-    narration_duration = float(metrics['audio_seconds'])
-    target = TITLE_SECONDS + narration_duration + CREDITS_SECONDS
-    proxy = export / 'documentaire-motion-proxy.mp4'
-    output = export / 'documentaire-motion.mp4'
-    frame_count = round(target * FPS)
     run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', str(concat),
          '-fps_mode', 'vfr', '-c:v', 'libx264', '-preset', 'fast', '-crf', '19',
          '-pix_fmt', 'yuv420p', '-an', str(proxy)])
-    run(['ffmpeg', '-y', '-v', 'error', '-i', str(proxy), '-vf',
-         f'tpad=stop_mode=clone:stop_duration=2,minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bilat:scd=fdiff:scd_threshold=7',
-         '-fps_mode', 'cfr', '-r', str(FPS), '-frames:v', str(frame_count),
-         '-c:v', 'libx264', '-preset', 'fast', '-crf', '20', '-pix_fmt', 'yuv420p', '-an', str(output)])
-    receipt = {
-        'file': output.name,
-        'proxy_file': proxy.name,
-        'sample_frames': rendered_frames,
-        'sample_fps': args.sample_fps,
-        'delivery_fps': FPS,
-        'motion': 'Blender camera rail and foreground prop pivot; 3D parallax',
-        'interpolation': 'FFmpeg minterpolate, motion compensated, scene-change detection enabled',
-        'resolution': [1920 * args.resolution // 100, 1080 * args.resolution // 100],
-        'duration_seconds': target,
-        'frame_count': frame_count,
-        'human_visual_review': 'pending',
-    }
-    (export / 'documentaire-motion-report.json').write_text(
-        json.dumps(receipt, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    if not args.keep_samples:
-        shutil.rmtree(out)
+    receipt = assemble_proxy(export, proxy, args.resolution, target, rendered_frames,
+                             args.sample_fps, args.keep_samples)
     print(json.dumps(receipt, ensure_ascii=False, indent=2))
 
 
