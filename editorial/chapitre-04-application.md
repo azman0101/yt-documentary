@@ -32,6 +32,7 @@ L'application rassemble donc deux promesses : faciliter un voyage et gérer des 
 - Permissions qui s'allument une à une, chacune avec attribution à la version et à la source.
 - Séparer l'écran d'un solde affiché du diagramme conceptuel d'un compte bancaire ; ne dessiner aucun transfert réel.
 - Documents illisibles représentés par des blocs neutres, jamais par de fausses clauses ou signatures.
+- Séparer la marque OneClickVisa, la contrepartie PT Perdagangan Terbaik Indonesia rapportée par INPACT et les liens attribués à Skala. Montrer la déclaration sur l’usurpation comme un propos rapporté, non authentifié; aucune donnée personnelle.
 - Carton constant « reconstitution » pour les interfaces créées pour le film.
 
 ## Réserves de montage

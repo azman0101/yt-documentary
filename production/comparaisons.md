@@ -8,6 +8,8 @@ Même texte : `editorial/pilote.txt`, empreinte jointe. Conserver les originaux 
 
 ## Colab
 
+La FAQ officielle précise que les GPU gratuits ne sont pas garantis, que disponibilité et limites varient, et que les notebooks gratuits peuvent fonctionner jusqu’à 12 h selon disponibilité et usage. Ces 12 h ne constituent donc ni une borne de facturation ni une promesse de session. [FAQ officielle Colab](https://research.google.com/colaboratory/faq.html).
+
 CLI local 0.8.1 détecté. `colab run --timeout` mesure l'absence de sortie, pas la durée totale : ce n'est pas une borne de facturation. L'aide garantit la libération après exécution, mais pas la récupération automatique des fichiers ; ne pas lancer un simple `run` pour cet essai.
 
 Protocole avant lancement : relever `colab usage` ; autoriser un budget d'unités ; créer une session nominative L4, avec T4 en repli seulement si l'échec est identifié comme une indisponibilité ; appliquer une borne de temps globale ; charger le modèle Qwen CustomVoice une fois ; envoyer le texte public ; récupérer FLAC et manifeste SHA-256 ; vérifier chaque empreinte localement ; arrêter cette seule session dans `finally`, puis relever la consommation. Un arrêt raté doit être signalé, jamais déclaré réussi. Les consommations concurrentes rendent le différentiel de compte non attribuable avec certitude.

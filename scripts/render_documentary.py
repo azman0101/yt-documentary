@@ -635,7 +635,7 @@ def render(export: Path, fps: int, keep_frames: bool = True, use_3d_studio: bool
         'true_peak_dbtp': peak_dbtp,
         'narration_seconds': float(metrics['audio_seconds']),
         'visual_scene_frames': len(rows),
-        'visual_mode': ('Blender EEVEE 3D camera rail with motion-interpolated parallax'
+        'visual_mode': ('Blender EEVEE 3D camera rail with sampled parallax; no optical-flow interpolation'
                         if use_3d_animation else
                         'Blender EEVEE dark 3D studio' if use_3d_studio else 'Original editorial graphics'),
         'max_scene_cut_sync_error_seconds': max(cut_errors, default=0.0),
