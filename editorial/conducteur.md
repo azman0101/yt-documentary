@@ -31,9 +31,9 @@ Alors, avant de monter dans l'avion, que pouvait vérifier un candidat ?
 | 14:00–18:00 | Qui organise le travail ? E06, E12 | Frise de janvier à décembre. Domaine en janvier, enquête en février, immatriculation en juillet, annonces en août, détection en septembre. Montrer les limites des traces techniques. |
 | 18:00–22:00 | Qu’ont vu les plateformes ? E07 | Alterner paie, gestion de dossiers et refus rapportés. Dater les observations et rappeler les intérêts des éditeurs. |
 | 22:00–26:30 | Qui peut disposer de l’argent ? E08 | Trois colonnes distinguent promesse, budget interne et paiement vérifié. Laisser cette dernière explicitement inconnue. |
-| 26:30–30:00 | Que sait-on après le départ ? E09 | Carte régionale sans itinéraires individuels. Quatre chiffres avec leurs qualificatifs. Couper la musique avant le dernier. |
-| 30:00–33:00 | Qui recommande l’agence ? E11 | Superposer les mises en page et comparer les signatures. Présenter l’hypothèse concurrente de reprise éditoriale. |
-| 33:00–36:00 | Qui décidait ? E10 | Séparer contacts, financement et commandement. Insérer les réponses obtenues et les limites d’authentification. |
+| 26:30–30:00 | [Ce que les registres disent de la suite](chapitre-09-suivi.md) · E09 | Carte régionale sans itinéraires individuels. Quatre chiffres avec leurs qualificatifs. Couper la musique avant le dernier. |
+| 30:00–33:00 | [Les sites qui se citent entre eux](chapitre-10-environnement-informationnel.md) · E11 | Superposer les mises en page et comparer les signatures. Présenter l’hypothèse concurrente de reprise éditoriale. |
+| 33:00–36:00 | [Ce que l’enquête ne peut pas conclure](chapitre-11-limites.md) · E10, E12 | Séparer contacts, financement et commandement. Insérer les réponses obtenues et les limites d’authentification. |
 | 36:00–38:00 | Où s’arrête le suivi ? E09 | Revenir au téléphone. Donner des ressources consulaires vérifiées selon le pays. Générique et sources. |
 
 **Dernière phrase proposée** — « Dans les registres examinés par Anthropic, au moins quinze personnes sont arrivées en Russie. Une inscription atteste, selon ces registres, d’un engagement. Pour les autres, la page s’arrête ici. »
