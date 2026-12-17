@@ -36,3 +36,15 @@ class IntegrationTests(unittest.TestCase):
         self.assertNotEqual(digest(base),digest({**base,'revision':'def'}))
     def test_disabled_hypothesis_preserves_text(self):
         self.assertEqual(normalize('INPACT',[{'term':'INPACT','replacement':'Impact','enabled':False}]),('INPACT',[]))
+
+class NumberNormalizationTests(unittest.TestCase):
+    def test_equivalent_numbers(self):
+        self.assertEqual(scores('treize mille cinq cent sept dollars','13.507 dollars')['wer'],0)
+        self.assertEqual(scores('treize mille cinq cent sept dollars','13 507 dollars')['wer'],0)
+        self.assertEqual(scores('deux mille vingt-six','2026')['wer'],0)
+    def test_changed_amount_remains_an_error(self):
+        self.assertGreater(scores('treize mille cinq cent sept dollars','13 508 dollars')['wer'],0)
+
+    def test_brand_spacing_without_hiding_lexical_changes(self):
+        self.assertEqual(scores('OneClickVisa','One Click Visa')['wer'],0)
+        self.assertGreater(scores('OneClickVisa','One Click Pizza')['wer'],0)
