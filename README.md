@@ -6,7 +6,7 @@ Documentaire d'investigation en français sur OneClickVisa, le recrutement milit
 
 ## Lire le dossier
 
-- [Conducteur de 38 minutes et texte du pilote](editorial/conducteur.md)
+- [Conducteur mesuré à 33 min 34 s et texte du pilote](editorial/conducteur.md)
 - [Onze chapitres du film complet](editorial/)
 - [Sources, périmètres et archives](research/sources.md)
 - [Registre des affirmations et pistes contradictoires](research/enquete.md)
@@ -15,12 +15,12 @@ Documentaire d'investigation en français sur OneClickVisa, le recrutement milit
 
 ## État de production
 
-Une narration Qwen française a été générée sur MLX pour le pilote : 19 segments, 97,24 secondes de voix. `exports/pilote.mp4` est un assemblage de travail de 101,24 secondes en 1080p25, avec sous-titres. Les contrôles automatisés ne signalent pas d'alerte ; l'écoute humaine et le choix de la voix restent en attente. Ces exports sont locaux et ignorés par Git.
+Une narration française Qwen3-TTS sur MLX a été générée pour le pilote : 23 segments et 102,44 secondes de voix. `exports/pilote-3d.mp4` est le rendu 3D stylisé de travail, long de 106,44 secondes générique compris, en 1920 × 1080 à 25 i/s avec H.264, AAC et sous-titres français de deux lignes au maximum. Whisper transcrit « Skala » comme « Scala » et « Reuters » comme « Roytez » ; les alertes automatiques générales restent à zéro, mais ces noms et la voix restent à contrôler à l'écoute. Ces exports locaux sont ignorés par Git.
 
-Le texte complet extrait de l'ouverture et des onze chapitres compte 4 721 mots. `scripts/narration.py` peut le générer séparément sous `exports/documentaire-complet/`. Dans cet environnement, cette génération s'est arrêtée avant le premier segment : aucun périphérique Metal n'est accessible. Ne pas confondre l'extraction prête avec une narration complète produite. Aucun service de synthèse payant n'a été appelé.
+La narration complète de l'ouverture et des onze chapitres existe sous `exports/documentaire-complet/` : 101 segments, 4 756 mots (comptage par espaces) et 33 min 30,46 s de voix. Le facteur temps réel cumulé est 0,272 ; la génération retenue a demandé 547,03 s au total, avec un pic mémoire MLX de 9,37 Go. Le rendu de vérification a réutilisé 100 segments en cache et resynthétisé le paragraphe d'ouverture modifié. Aucun service de synthèse payant n'a été appelé. Le film complet en images n'est pas encore monté ; l'écoute humaine reste en attente.
 
 Les sources consultables ne sont pas automatiquement libres de rediffusion. Le dossier public contient les méthodes et les conclusions agrégées. Conserver pièces sensibles, médias sans licence et coordonnées hors dépôt.
 
 ## Reprise de production
 
-Voir le [protocole de test de voix](production/ab-voix.md), les [commandes du pipeline](production/README.md), le [protocole de comparaison](production/comparaisons.md), l'[état vérifié du pilote](production/session-2026-12-17.md) et la [reprise de production complète](production/reprise-2026-12-17.md). La [direction artistique](production/direction-artistique.md) décrit le rendu visé ; le MP4 existant reste un pilote de travail, pas une validation finale. Une maquette muette peut être produite avec `uv run python scripts/render_pilot.py --silent`.
+Voir le [protocole de test de voix](production/ab-voix.md), les [commandes du pipeline](production/README.md), le [protocole de comparaison](production/comparaisons.md), l'[état vérifié du pilote](production/session-2026-12-17.md) et la [reprise de production complète](production/reprise-2026-12-17.md). La [direction artistique](production/direction-artistique.md) décrit la cible ; le MP4 actuel est un pilote de travail, pas une validation finale.
