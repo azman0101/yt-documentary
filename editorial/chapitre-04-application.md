@@ -6,7 +6,7 @@ Brouillon de fabrication. Les observations d'INPACT sur émulateur et l'analyse 
 
 L'étape suivante quitte le réseau social pour le téléphone. OneClickVisa distribuait son application Android en dehors de Google Play.
 
-INPACT a installé l'application sur un émulateur, un téléphone virtuel. Les journalistes décrivent une douzaine d'accords autour des visas, de l'assurance, du préfinancement et des comptes bancaires. Ces documents étaient associés à une société indonésienne ; les pièces bancaires étaient illisibles. INPACT n'a pas transmis de photo de passeport pour franchir l'étape de vérification d'identité et n'a pas identifié le service bancaire derrière le portefeuille.
+INPACT a installé l'application sur un émulateur, un téléphone virtuel. Les journalistes décrivent une douzaine d'accords autour des visas, de l'assurance, du préfinancement et des comptes bancaires, qui désignaient la société indonésienne PT Perdagangan Terbaik Indonesia comme contrepartie. Les pièces bancaires étaient illisibles. Selon INPACT, la personne jointe au numéro indiqué ignorait OneClickVisa, disait que sa société n'existait plus et évoquait une usurpation. Nous n'avons authentifié ni les accords ni ce récit. INPACT n'a pas transmis de photo de passeport pour franchir l'étape de vérification d'identité et n'a pas identifié le service bancaire derrière le portefeuille.
 
 Le tableau de bord affichait un solde verrouillé, une carte virtuelle et un portefeuille en cryptomonnaie. L'image d'un solde ne permet pas de savoir qui a déposé les fonds ni si cette somme était disponible sur un compte. Dans son rapport, Anthropic dit ne pas avoir déterminé l'origine initiale de l'argent.
 

@@ -30,7 +30,7 @@ Alors, avant de monter dans l'avion, que pouvait vérifier un candidat ?
 | 01:14–02:15 | [Le solde et le contrat](chapitre-01.md) · E04, E08 | Séparer l'écran observé, les documents décrits par A et la preuve bancaire absente. |
 | 02:15–04:01 | [Ce qui reste après le départ](chapitre-02-familles.md) · Z, E09 | Carte sobre du Zimbabwe. Attribuer à CITE ; aucun rattachement individuel à la cohorte de septembre. |
 | 04:01–08:40 | [Comment une annonce devient un dossier](chapitre-03-recrutement.md) · E01–03 | Distinguer messages, contacts, dossiers, passeports et installations ; afficher période et unités. |
-| 08:40–13:20 | [L’application et les permissions](chapitre-04-application.md) · E04–05 | Séparer politique de confidentialité, observation sur émulateur et analyse statique. Signaler chaque reconstitution. |
+| 08:40–13:20 | [L’application et les permissions](chapitre-04-application.md) · E04–05 | Séparer politique, observation sur émulateur et analyse statique; nommer la contrepartie rapportée, attribuer le témoignage téléphonique à INPACT et le laisser non authentifié. Signaler chaque reconstitution. |
 | 13:20–16:58 | [Une infrastructure avant la société](chapitre-05-chronologie.md) · E06, E12 | Frise des dates d'enregistrement et d'observation ; une IP partagée n'établit pas à elle seule le contrôle. |
 | 16:58–19:40 | [Qui est derrière le nom ?](chapitre-06-attribution.md) · E06, E10, R | Mettre en regard attribution, démenti publié et limites des lettres non authentifiées. |
 | 19:40–22:41 | [Ce que l'IA a fait et n'explique pas](chapitre-07-ia.md) · E07 | Montrer les tâches rapportées, les refus et les limites d'une attribution causale. |
