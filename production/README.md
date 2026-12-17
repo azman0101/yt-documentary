@@ -37,3 +37,24 @@ Le modèle vocal est chargé une fois par invocation. Whisper small s'exécute s
 Le montage du pilote est un travail, avec sous-titres découpés en unités de deux lignes au maximum, calés sur les bornes des segments. Ce ne sont pas des sous-titres alignés mot à mot. Les durées suivent le son ; quatre secondes de générique sont ajoutées. Aucun étirement temporel de la voix. Le rapport aveugle embarque les pistes ; sa clé est conservée à part. La narration complète a été générée sur le GPU Metal du Mac ; une transcription correcte ne remplace pas l'écoute humaine. Le pilote 3D exporté reste une prévisualisation Workbench stylisée.
 
 Limites du socle : pas encore d'extraits audio ciblés sur les mots sensibles, de comparaison A/B phonétique, de batching/OOM ni d'ordonnancement CPU/GPU parallèle. La comparaison phrase/paragraphe est disponible via `--mode paragraph`, mais ne constitue pas un benchmark exécuté.
+
+
+## Animation 3D continue du master complet
+
+Le mode `--3d-studio` utilise les 101 cartes Blender fixes, puis un lent mouvement numérique. Pour produire une caméra et un premier plan 3D animés, l’étape Blender séparée ci-dessous échantillonne chaque scène à 2 i/s; FFmpeg interpole le mouvement à 5 i/s puis livre une cadence constante de 25 i/s. Les répétitions entre images interpolées ne sont pas des images réellement rendues par Blender. Le moniteur de studio reste dominant et les mouvements ne réalisent pas encore l’alternance complète entre macros, vues en coupe et plans systémiques de la direction artistique.
+
+```sh
+"/Applications/Blender.app/Contents/MacOS/Blender" --background --python scripts/render_documentary_animation.py -- --export-dir exports/documentaire-complet
+uv run python scripts/render_documentary.py --3d-animation
+ffprobe -v error -show_format -show_streams exports/documentaire-complet/documentaire-complet.mp4
+shasum -a 256 exports/documentaire-complet/documentaire-complet.mp4
+```
+
+Le premier script vérifie la durée et les coupes du storyboard, génère `documentaire-motion.mp4` ainsi qu’un rapport. Le second assemble narration, sous-titres, crédits et sound design dans le master et remesure le son après AAC. Il écrit le rapport final, le ffprobe JSON et le SHA-256. Les fichiers d’export restent locaux et ignorés par Git. Une revue automatisée de fichiers ou quelques images ne vaut ni écoute ni visionnage humain; `human_audio_review`, `human_visual_review` et `editorial_review` restent en attente jusque-là.
+
+Si le proxy animé complet existe déjà et que seul l’assemblage doit être repris, il est possible de le réutiliser après validation de sa durée, de sa résolution et de son nombre d’images :
+
+```sh
+"/Applications/Blender.app/Contents/MacOS/Blender" --background --python scripts/render_documentary_animation.py -- --export-dir exports/documentaire-complet --assemble-existing-proxy
+uv run python scripts/render_documentary.py --3d-animation
+```
