@@ -35,9 +35,6 @@ Alors, avant de monter dans l'avion, que pouvait vérifier un candidat ?
 | 30:00–33:00 | [Ce que les registres disent de la suite](chapitre-09-suivi.md) · E09 | Garder les étapes et qualificatifs séparés ; ne pas relier la cohorte aux cas CITE. |
 | 33:00–36:00 | [Les sites qui se citent entre eux](chapitre-10-environnement-informationnel.md) · E11 | Superposer les pages et montrer aussi l'hypothèse concurrente de reprise éditoriale. |
 | 36:00–38:00 | [Ce que l'enquête ne peut pas conclure](chapitre-11-limites.md) · E09–12 | Revenir au téléphone, rappeler les inconnues, le démenti et les limites ; générique et sources. |
-| 26:30–30:00 | Que sait-on après le départ ? E09 | Carte régionale sans itinéraires individuels. Quatre chiffres avec leurs qualificatifs. Couper la musique avant le dernier. |
-| 30:00–33:00 | Qui recommande l’agence ? E11 | Superposer les mises en page et comparer les signatures. Présenter l’hypothèse concurrente de reprise éditoriale. |
-| 33:00–36:00 | Qui décidait ? E10 | Séparer contacts, financement et commandement. Insérer les réponses obtenues et les limites d’authentification. |
 | 36:00–38:00 | Où s’arrête le suivi ? E09 | Revenir au téléphone. Donner des ressources consulaires vérifiées selon le pays. Générique et sources. |
 
 **Dernière phrase proposée** — « Dans les registres examinés par Anthropic, au moins quinze personnes sont arrivées en Russie. Une inscription atteste, selon ces registres, d’un engagement. Pour les autres, la page s’arrête ici. »
