@@ -10,7 +10,7 @@ C'est la capture d'une application de voyage, OneClickVisa. Pour débloquer la s
 
 Mais où est cet argent ? Les enquêteurs n'ont pas pu établir qui l'avait déposé. Ni s'il existait ailleurs que sur l'écran.
 
-Ce qu'ils ont retrouvé, ce sont les coulisses. Trois cent quatre-vingt-dix dollars de publicité en une seule journée. Un robot qui se fait passer pour un recruteur. Mille cent cinquante-trois contacts. Seize passeports.
+Ce qu'ils ont retrouvé, ce sont les coulisses. Trois cent quatre-vingt-dix dollars de publicité en une seule journée. Un robot qui se fait passer pour un recruteur. Mille cent cinquante-trois contacts et seize passeports.
 
 Certaines annonces promettaient quinze mille dollars à l'arrivée, et un poste loin des combats. Mais d'après les modèles financiers examinés par Anthropic, cette prime n'a jamais été prévue pour être versée en entier. Et les documents évoquent un engagement dans l'armée russe.
 

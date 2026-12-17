@@ -115,9 +115,18 @@ def main():
     credits.save(frames/'credits.png'); clips += ["file 'frames/credits.png'",'duration 4',"file 'frames/credits.png'"]
     (OUT/'video-concat.txt').write_text('\n'.join(clips)+'\n')
     (OUT/'pilote.srt').write_text('\n'.join(srt))
-    audio_input=['-f','lavfi','-i','anullsrc=r=24000:cl=mono'] if args.silent else ['-i',str(OUT/'narration.wav')]
     destination=OUT/('pilote-muet.mp4' if args.silent else 'pilote.mp4')
-    subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(OUT/'video-concat.txt'),*audio_input,'-i',str(OUT/'pilote.srt'),'-map','0:v','-map','1:a','-map','2:s','-af','volume=-0.5dB,apad=pad_dur=4','-t',str(t+4),'-r','25','-c:v','libx264','-preset','fast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-c:s','mov_text','-metadata:s:s:0','language=fra','-movflags','+faststart',str(destination)],check=True)
+    cards=OUT/'cards-only.mp4'
+    subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(OUT/'video-concat.txt'),'-r','25','-c:v','libx264','-preset','fast','-crf','20','-pix_fmt','yuv420p','-an',str(cards)],check=True)
+    audio_input=['-f','lavfi','-i','anullsrc=r=24000:cl=mono'] if args.silent else ['-i',str(OUT/'narration.wav')]
+    if not args.silent and (OUT/'opening-3d/opening.mp4').is_file():
+        graph='[0:v]setpts=PTS-STARTPTS[opening];[1:v]trim=start=5,setpts=PTS-STARTPTS[tail];[opening][tail]concat=n=2:v=1:a=0[v]'
+        inputs=['-i',str(OUT/'opening-3d/opening.mp4'),'-i',str(cards),*audio_input,'-i',str(OUT/'pilote.srt')]
+        mapping=['-filter_complex',graph,'-map','[v]','-map','2:a','-map','3:s']
+    else:
+        inputs=['-i',str(cards),*audio_input,'-i',str(OUT/'pilote.srt')]
+        mapping=['-map','0:v','-map','1:a','-map','2:s']
+    subprocess.run(['ffmpeg','-y','-v','error',*inputs,*mapping,'-af','volume=-0.5dB,apad=pad_dur=4','-t',str(t+4),'-r','25','-c:v','libx264','-preset','fast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-c:s','mov_text','-metadata:s:s:0','language=fra','-movflags','+faststart',str(destination)],check=True)
     probe=subprocess.run(['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(destination)],capture_output=True,text=True,check=True)
     (OUT/'ffprobe.json').write_text(probe.stdout)
     data=json.loads(probe.stdout); v=next(s for s in data['streams'] if s['codec_type']=='video')
