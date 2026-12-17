@@ -117,7 +117,7 @@ def main():
     (OUT/'pilote.srt').write_text('\n'.join(srt))
     audio_input=['-f','lavfi','-i','anullsrc=r=24000:cl=mono'] if args.silent else ['-i',str(OUT/'narration.wav')]
     destination=OUT/('pilote-muet.mp4' if args.silent else 'pilote.mp4')
-    subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(OUT/'video-concat.txt'),*audio_input,'-i',str(OUT/'pilote.srt'),'-map','0:v','-map','1:a','-map','2:s','-af','apad=pad_dur=4','-t',str(t+4),'-r','25','-c:v','libx264','-preset','fast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-c:s','mov_text','-metadata:s:s:0','language=fra','-movflags','+faststart',str(destination)],check=True)
+    subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(OUT/'video-concat.txt'),*audio_input,'-i',str(OUT/'pilote.srt'),'-map','0:v','-map','1:a','-map','2:s','-af','volume=-0.5dB,apad=pad_dur=4','-t',str(t+4),'-r','25','-c:v','libx264','-preset','fast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-c:s','mov_text','-metadata:s:s:0','language=fra','-movflags','+faststart',str(destination)],check=True)
     probe=subprocess.run(['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(destination)],capture_output=True,text=True,check=True)
     (OUT/'ffprobe.json').write_text(probe.stdout)
     data=json.loads(probe.stdout); v=next(s for s in data['streams'] if s['codec_type']=='video')
