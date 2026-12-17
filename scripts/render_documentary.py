@@ -1,4 +1,3 @@
-/Users/jboulanger/.rvm/scripts/rvm:29: operation not permitted: ps
 """Render the complete narrated documentary as a sourced 1080p25 visual master.
 
 Visuals are original editorial graphics, not evidence footage. The renderer keeps
