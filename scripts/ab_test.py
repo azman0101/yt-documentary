@@ -18,7 +18,7 @@ import sys
 import time
 import urllib.request
 from pathlib import Path
-from narration import ROOT, run, save
+from narration import ROOT, run, save, generate_tts
 
 AB = ROOT/'exports/ab'; RAW = AB/'raw'
 PARAGRAPHS = (0, 2)  # 0-based: OneClickVisa/appât, Anthropic/prime/affectation
@@ -142,9 +142,14 @@ def synth_qwen(a, text):
     from mlx_audio.tts.utils import load_model
     cfg = json.loads((ROOT/'config/narration.json').read_text())
     model = load_model(snapshot_download(a.model or cfg['model'], revision=None if a.model else cfg['revision']))
-    for voice in a.voice or [cfg['speaker']]:
+    mode = cfg.get('mode', 'voice_design' if 'VoiceDesign' in cfg.get('model', '') else 'custom_voice')
+    if mode == 'voice_design' and a.voice:
+        raise SystemExit('--voice sélectionne un speaker CustomVoice; VoiceDesign utilise la consigne de config/narration.json.')
+    voices = [cfg.get('voice_label', 'A')] if mode == 'voice_design' else (a.voice or [cfg['speaker']])
+    for voice in voices:
         mx.random.seed(cfg['seed'])
-        results = list(model.generate_custom_voice(text=text, speaker=voice, language='French', instruct=cfg['instruct'], temperature=cfg['temperature'], max_tokens=2048))
+        selected_cfg = cfg if mode == 'voice_design' else {**cfg, 'speaker': voice}
+        results = generate_tts(model, text, selected_cfg, 2048)
         mx.eval([r.audio for r in results])
         RAW.mkdir(parents=True, exist_ok=True)
         name = f'qwen__{voice}-{(a.model or cfg["model"]).split("/")[-1]}.flac'
