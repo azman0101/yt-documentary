@@ -1,8 +1,8 @@
-"""Render a motion-interpolated 3D studio master from Blender camera samples.
+"""Render a 3D studio master from Blender camera samples.
 
 Run inside Blender: blender --background --python this_file.py -- --export-dir ...
 The camera and foreground props move in 3D. A 2 fps Blender proxy is then
-motion-interpolated to the 25 fps delivery rate, with scene-change detection.
+held at the 25 fps delivery rate to preserve legible evidence text.
 """
 from __future__ import annotations
 
@@ -22,7 +22,6 @@ from render_documentary_3d import chapter_props, render_card, setup
 from visual_cues import visual_kind
 
 FPS = 25
-INTERPOLATED_FPS = 5
 TITLE_SECONDS = 5.0
 CREDITS_SECONDS = 8.0
 
@@ -104,7 +103,7 @@ def assemble_proxy(export: Path, proxy: Path, resolution: int, target: float,
             or abs(float(proxy_probe['format']['duration']) - target) > .1):
         raise SystemExit('Le proxy doit être complet, à la résolution de livraison et aligné sur la durée du récit.')
     run(['ffmpeg', '-y', '-v', 'error', '-i', str(proxy), '-vf',
-         f'setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=2,minterpolate=fps={INTERPOLATED_FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bilat:scd=fdiff:scd_threshold=7,fps={FPS}',
+         f'setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=2,fps={FPS}',
          '-fps_mode', 'cfr', '-r', str(FPS), '-frames:v', str(frame_count),
          '-c:v', 'libx264', '-preset', 'fast', '-crf', '20', '-pix_fmt', 'yuv420p', '-an', str(output)])
     output_probe = json.loads(run(['ffprobe', '-v', 'error', '-show_format', '-show_streams',
@@ -122,10 +121,10 @@ def assemble_proxy(export: Path, proxy: Path, resolution: int, target: float,
         'proxy_file': proxy.name,
         'sample_frames': sample_frames,
         'sample_fps': sample_fps,
-        'motion_interpolation_fps': INTERPOLATED_FPS,
+        'motion_interpolation_fps': None,
         'delivery_fps': FPS,
         'motion': 'Blender camera rail and foreground prop pivot; 3D parallax',
-        'interpolation': 'FFmpeg minterpolate with motion compensation and scene-change detection at 5 fps, then constant-cadence 25 fps delivery',
+        'interpolation': 'No optical-flow interpolation; sampled Blender frames are held at constant 25 fps to keep evidence text legible',
         'resolution': [1920 * resolution // 100, 1080 * resolution // 100],
         'duration_seconds': target,
         'frame_count': frame_count,
